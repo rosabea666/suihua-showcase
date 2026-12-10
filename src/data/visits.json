@@ -1,0 +1,142 @@
+[
+  {
+    "id": "visit-01",
+    "teamId": "team-01",
+    "siteId": "site-01",
+    "role": "开展产业调研，形成调研报告 1 份",
+    "date": "2025-07-03"
+  },
+  {
+    "id": "visit-02",
+    "teamId": "team-01",
+    "siteId": "site-04",
+    "role": "整理地方产业史料，形成素材清单",
+    "date": "2025-07-08"
+  },
+  {
+    "id": "visit-03",
+    "teamId": "team-02",
+    "siteId": "site-02",
+    "role": "对接加工企业需求，完成产销对接表",
+    "date": "2025-07-04"
+  },
+  {
+    "id": "visit-04",
+    "teamId": "team-02",
+    "siteId": "site-08",
+    "role": "走访教学点，了解助销宣传需求",
+    "date": "2025-07-10"
+  },
+  {
+    "id": "visit-05",
+    "teamId": "team-03",
+    "siteId": "site-03",
+    "role": "开展田间技术指导，梳理技术需求清单",
+    "date": "2025-07-05"
+  },
+  {
+    "id": "visit-06",
+    "teamId": "team-03",
+    "siteId": "site-10",
+    "role": "为社区便民服务站提供设备使用培训",
+    "date": "2025-07-11"
+  },
+  {
+    "id": "visit-07",
+    "teamId": "team-04",
+    "siteId": "site-05",
+    "role": "开设暑期课程 12 节",
+    "date": "2025-07-02"
+  },
+  {
+    "id": "visit-08",
+    "teamId": "team-04",
+    "siteId": "site-06",
+    "role": "捐赠学习资料并开展学习方法讲座",
+    "date": "2025-07-09"
+  },
+  {
+    "id": "visit-09",
+    "teamId": "team-05",
+    "siteId": "site-09",
+    "role": "开展科普活动 3 场",
+    "date": "2025-07-06"
+  },
+  {
+    "id": "visit-10",
+    "teamId": "team-05",
+    "siteId": "site-08",
+    "role": "编写科普手册并试讲",
+    "date": "2025-07-12"
+  },
+  {
+    "id": "visit-11",
+    "teamId": "team-06",
+    "siteId": "site-10",
+    "role": "结对帮扶学生 20 名，建立学情台账",
+    "date": "2025-07-07"
+  },
+  {
+    "id": "visit-12",
+    "teamId": "team-07",
+    "siteId": "site-07",
+    "role": "完成口述访谈 8 人次",
+    "date": "2025-07-03"
+  },
+  {
+    "id": "visit-13",
+    "teamId": "team-07",
+    "siteId": "site-01",
+    "role": "收集产业史料并整理成册",
+    "date": "2025-07-09"
+  },
+  {
+    "id": "visit-14",
+    "teamId": "team-08",
+    "siteId": "site-04",
+    "role": "数字化影像资料 300 件",
+    "date": "2025-07-05"
+  },
+  {
+    "id": "visit-15",
+    "teamId": "team-09",
+    "siteId": "site-06",
+    "role": "开展校园展演 1 场",
+    "date": "2025-07-08"
+  },
+  {
+    "id": "visit-16",
+    "teamId": "team-10",
+    "siteId": "site-02",
+    "role": "开展政策宣讲 4 场",
+    "date": "2025-07-04"
+  },
+  {
+    "id": "visit-17",
+    "teamId": "team-11",
+    "siteId": "site-03",
+    "role": "回收有效问卷 300 份",
+    "date": "2025-07-06"
+  },
+  {
+    "id": "visit-18",
+    "teamId": "team-11",
+    "siteId": "site-05",
+    "role": "形成基层治理建议 6 条",
+    "date": "2025-07-12"
+  },
+  {
+    "id": "visit-19",
+    "teamId": "team-12",
+    "siteId": "site-07",
+    "role": "服务群众 200 人次",
+    "date": "2025-07-07"
+  },
+  {
+    "id": "visit-20",
+    "teamId": "team-12",
+    "siteId": "site-09",
+    "role": "建立便民服务台账 1 套",
+    "date": "2025-07-13"
+  }
+]

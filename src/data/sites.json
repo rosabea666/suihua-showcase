@@ -1,0 +1,104 @@
+[
+  {
+    "id": "site-01",
+    "name": "示例点位 01 · 现代农产园",
+    "district": "北林区",
+    "address": "占位地址，待替换",
+    "lon": 126.9907,
+    "lat": 46.6349,
+    "type": "产业园区",
+    "partnerId": "partner-01",
+    "summary": "占位简介：说明这个点位是什么、队伍在这里做了什么。"
+  },
+  {
+    "id": "site-02",
+    "name": "示例点位 02 · 农产品加工基地",
+    "district": "海伦市",
+    "address": "占位地址，待替换",
+    "lon": 126.9694,
+    "lat": 47.4604,
+    "type": "企业",
+    "partnerId": "partner-02",
+    "summary": "占位简介：说明这个点位是什么、队伍在这里做了什么。"
+  },
+  {
+    "id": "site-03",
+    "name": "示例点位 03 · 合作社种植基地",
+    "district": "安达市",
+    "address": "占位地址，待替换",
+    "lon": 125.3299,
+    "lat": 46.4106,
+    "type": "农业生产",
+    "partnerId": "partner-02",
+    "summary": "占位简介：说明这个点位是什么、队伍在这里做了什么。"
+  },
+  {
+    "id": "site-04",
+    "name": "示例点位 04 · 地方文化场馆",
+    "district": "肇东市",
+    "address": "占位地址，待替换",
+    "lon": 125.9914,
+    "lat": 46.0695,
+    "type": "文化场馆",
+    "partnerId": "partner-05",
+    "summary": "占位简介：说明这个点位是什么、队伍在这里做了什么。"
+  },
+  {
+    "id": "site-05",
+    "name": "示例点位 05 · 乡镇小学",
+    "district": "兰西县",
+    "address": "占位地址，待替换",
+    "lon": 126.2893,
+    "lat": 46.259,
+    "type": "学校",
+    "partnerId": "partner-03",
+    "summary": "占位简介：说明这个点位是什么、队伍在这里做了什么。"
+  },
+  {
+    "id": "site-06",
+    "name": "示例点位 06 · 乡镇中学",
+    "district": "青冈县",
+    "address": "占位地址，待替换",
+    "lon": 126.1123,
+    "lat": 46.6866,
+    "type": "学校",
+    "partnerId": "partner-04",
+    "summary": "占位简介：说明这个点位是什么、队伍在这里做了什么。"
+  },
+  {
+    "id": "site-07",
+    "name": "示例点位 07 · 水稻种植示范区",
+    "district": "庆安县",
+    "address": "占位地址，待替换",
+    "type": "农业生产",
+    "partnerId": "partner-01",
+    "summary": "占位简介：未填经纬度的点位会落到所属区县的中心。"
+  },
+  {
+    "id": "site-08",
+    "name": "示例点位 08 · 乡村教学点",
+    "district": "明水县",
+    "address": "占位地址，待替换",
+    "type": "学校",
+    "partnerId": "partner-03",
+    "summary": "占位简介：未填经纬度的点位会落到所属区县的中心。"
+  },
+  {
+    "id": "site-09",
+    "name": "示例点位 09 · 行政村党群服务中心",
+    "district": "绥棱县",
+    "address": "占位地址，待替换",
+    "type": "乡村",
+    "partnerId": "partner-06",
+    "summary": "占位简介：未填经纬度的点位会落到所属区县的中心。"
+  },
+  {
+    "id": "site-10",
+    "name": "示例点位 10 · 社区便民服务站",
+    "district": "望奎县",
+    "address": "占位地址，待替换",
+    "type": "社区",
+    "partnerId": "partner-06",
+    "summary": "占位简介：未填经纬度的点位会落到所属区县的中心。"
+  }
+]
