@@ -20,7 +20,7 @@ const { meta } = useSiteData()
 
 <style scoped>
 .site-footer {
-  padding-block: var(--space-12);
+  padding-block: var(--space-10);
   background: var(--ink);
   color: var(--footer-text);
 }
@@ -33,13 +33,13 @@ const { meta } = useSiteData()
 }
 
 .site-footer__note {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   font-size: var(--fs-14);
 }
 
 .site-footer__disclaimer {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--footer-rule);
   color: var(--footer-muted);
   font-size: var(--fs-12);
@@ -48,5 +48,11 @@ const { meta } = useSiteData()
 .site-footer__icp {
   margin-top: var(--space-2);
   font-size: var(--fs-12);
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    padding-block: var(--space-8);
+  }
 }
 </style>

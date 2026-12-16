@@ -28,14 +28,14 @@ defineProps({
 
 <style scoped>
 .task {
-  padding-block: var(--space-10);
+  padding-block: var(--space-6) var(--space-8);
   border-top: 1px solid var(--line);
 }
 
 .task__head {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .task__index {
@@ -60,22 +60,22 @@ defineProps({
 
 .task__summary {
   max-width: 44em;
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   color: var(--text-muted);
 }
 
 .task__keywords {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
+  gap: 6px;
+  margin-top: var(--space-3);
 }
 
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-  margin-top: var(--space-6);
+  gap: var(--space-5);
+  margin-top: var(--space-5);
 }
 
 @media (max-width: 960px) {
@@ -91,6 +91,7 @@ defineProps({
 
   .team-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
 }
 </style>

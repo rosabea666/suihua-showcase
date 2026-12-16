@@ -38,8 +38,8 @@ const { selectedTaskId, selectTask, visibleTeams } = useFilters()
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  margin-block: var(--space-8) var(--space-10);
+  gap: var(--space-3);
+  margin-block: var(--space-6) var(--space-8);
 }
 
 .filter-bar__chips {

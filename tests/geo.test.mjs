@@ -10,6 +10,7 @@ import {
   ringOffsets,
 } from '../src/utils/geo.js'
 import { MAP_PAD, MAP_WIDTH } from '../src/config.js'
+import { buildSitePositions } from '../src/utils/derive.js'
 
 const map = JSON.parse(
   await readFile(new URL('../src/data/map.generated.json', import.meta.url), 'utf8'),
@@ -79,6 +80,55 @@ test('底图：10 个区县都有路径和落点', () => {
     assert.ok(district.d.startsWith('M') && district.d.endsWith('Z'), district.name)
     assert.ok(district.labelX > 0 && district.labelX < map.width, district.name)
     assert.ok(district.centerY > 0 && district.centerY < map.height, district.name)
+  }
+})
+
+test('底图：区县标签与数量徽标避开实践点位，标签之间也不重叠', async () => {
+  const sites = JSON.parse(
+    await readFile(new URL('../src/data/sites.json', import.meta.url), 'utf8'),
+  )
+  const positioned = buildSitePositions(sites, map)
+
+  const rectOfLabel = (district) => {
+    const halfWidth = (district.name.length * 24) / 2 + 8
+    return {
+      left: district.labelX - halfWidth,
+      right: district.labelX + halfWidth,
+      top: district.labelY - 34,
+      bottom: district.labelY + 32,
+    }
+  }
+  const distanceToRect = (point, rect) => {
+    const dx = Math.max(rect.left - point.x, 0, point.x - rect.right)
+    const dy = Math.max(rect.top - point.y, 0, point.y - rect.bottom)
+    return Math.hypot(dx, dy)
+  }
+
+  const rects = map.districts.map((district) => ({
+    name: district.name,
+    rect: rectOfLabel(district),
+  }))
+
+  for (const site of positioned) {
+    const label = rects.find((item) => item.name === site.district)
+    assert.ok(label, `${site.id} 没有对应区县标签`)
+    assert.ok(
+      distanceToRect(site, label.rect) >= 17.5,
+      `${site.id} 与「${site.district}」标签或数量徽标重叠`,
+    )
+  }
+
+  for (let i = 0; i < rects.length; i += 1) {
+    for (let j = i + 1; j < rects.length; j += 1) {
+      const a = rects[i]
+      const b = rects[j]
+      const overlaps =
+        a.rect.left - 8 < b.rect.right &&
+        a.rect.right + 8 > b.rect.left &&
+        a.rect.top - 8 < b.rect.bottom &&
+        a.rect.bottom + 8 > b.rect.top
+      assert.equal(overlaps, false, `「${a.name}」与「${b.name}」标签距离过近`)
+    }
   }
 })
 

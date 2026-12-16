@@ -17,6 +17,7 @@ body {
   font-weight: var(--fw-regular);
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -100,17 +101,31 @@ a {
   background: transparent;
   font-size: var(--fs-16);
   font-weight: var(--fw-semibold);
-  transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease);
+  transition:
+    transform var(--dur-micro) var(--ease),
+    background-color var(--dur-micro) var(--ease),
+    border-color var(--dur-micro) var(--ease),
+    box-shadow var(--dur-micro) var(--ease);
 }
 
 .btn--primary {
   border-color: var(--color-crimson);
   background: var(--color-crimson);
   color: var(--color-white);
+  box-shadow: 0 8px 18px -14px rgba(132, 22, 30, 0.9);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn--primary:hover {
   background: var(--color-crimson-deep);
+  box-shadow: 0 10px 22px -14px rgba(132, 22, 30, 0.95);
 }
 
 .btn--ghost:hover {
@@ -145,17 +160,28 @@ a {
   border-radius: var(--radius-btn);
   background: var(--color-white);
   font-size: var(--fs-14);
-  transition: border-color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);
+  transition:
+    transform var(--dur-micro) var(--ease),
+    border-color var(--dur-micro) var(--ease),
+    background-color var(--dur-micro) var(--ease),
+    color var(--dur-micro) var(--ease),
+    box-shadow var(--dur-micro) var(--ease);
 }
 
 .chip:hover {
   border-color: var(--color-crimson);
+  transform: translateY(-1px);
+}
+
+.chip:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .chip.is-active {
   border-color: var(--color-crimson);
   background: var(--color-crimson);
   color: var(--color-white);
+  box-shadow: 0 8px 18px -14px rgba(132, 22, 30, 0.9);
 }
 
 .chip__count {
@@ -174,22 +200,29 @@ a {
   text-underline-offset: 3px;
 }
 
-/* ---------- 入场动效 ---------- */
+/* ---------- 滚动显现 ---------- */
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* JS 会给视口下方的节点加 reveal-ready，滚动进入时再显现；
+   没有 JS 或系统关闭动效时内容保持默认可见。 */
+.reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--dur-enter) var(--ease) var(--reveal-delay, 0ms),
+    transform var(--dur-enter) var(--ease) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 
-.reveal {
-  animation: rise var(--dur-enter) var(--ease) both;
+.reveal-ready.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media print {
+  .reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* 全局关闭动效 */
@@ -202,7 +235,9 @@ a {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

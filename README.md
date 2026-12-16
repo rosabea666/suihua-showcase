@@ -95,11 +95,17 @@ teams.json 第 3 条（id=team-03） 字段 taskId：引用了不存在的任务
 `src/styles/tokens.css` 是全站视觉系统的唯一入口（色值、字体、字号阶梯、间距、圆角、动效）。
 配色上限：绛红 ≤10%、哑金 ≤5%。验收判据：截图去色后层级依然清楚。
 
+动效统一取 `--dur-*` 与 `--ease*` 变量：首屏按层次错峰入场，视口外的板块滚动显现，
+筛选、右栏和抽屉使用连续过渡，系统开启「减少动态效果」后全部立即切换。
+
 ## 地图
 
 ```sh
 npm run map   # 重新生成 src/data/map.generated.json
 ```
+
+标签布局会读取 `src/data/sites.json`，自动把区县名与数量徽标移开点位并互相避让；
+修改点位或区县名称后请重新运行 `npm run map`。
 
 底图源数据 `src/data/geo/suihua-231200.json` 来自高德开放平台 DataV.GeoAtlas，
 缺失时重新下载：

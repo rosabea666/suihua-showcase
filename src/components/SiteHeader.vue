@@ -48,7 +48,7 @@ const { activeId, scrollTo } = useSectionScroll()
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
+  gap: var(--space-5);
   min-height: var(--header-h);
 }
 
@@ -56,7 +56,7 @@ const { activeId, scrollTo } = useSectionScroll()
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding: 0;
   border: 0;
   background: none;
@@ -67,6 +67,11 @@ const { activeId, scrollTo } = useSectionScroll()
   width: 3px;
   height: 18px;
   background: var(--color-crimson);
+  transition: transform var(--dur-micro) var(--ease);
+}
+
+.site-header__brand:hover .site-header__mark {
+  transform: scaleY(1.2);
 }
 
 .site-header__name {
@@ -84,7 +89,7 @@ const { activeId, scrollTo } = useSectionScroll()
 
 .site-header__nav {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -99,6 +104,22 @@ const { activeId, scrollTo } = useSectionScroll()
   transition: color var(--dur-micro) var(--ease);
 }
 
+.site-header__link::after {
+  content: '';
+  position: absolute;
+  right: var(--space-3);
+  bottom: 0;
+  left: var(--space-3);
+  height: 2px;
+  background: var(--color-crimson);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition:
+    opacity var(--dur-micro) var(--ease),
+    transform var(--dur-panel) var(--ease);
+}
+
 .site-header__link:hover {
   color: var(--text-main);
 }
@@ -109,13 +130,8 @@ const { activeId, scrollTo } = useSectionScroll()
 }
 
 .site-header__link.is-active::after {
-  content: '';
-  position: absolute;
-  right: var(--space-3);
-  bottom: 0;
-  left: var(--space-3);
-  height: 2px;
-  background: var(--color-crimson);
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 @media (max-width: 768px) {

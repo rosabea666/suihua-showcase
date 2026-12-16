@@ -16,7 +16,7 @@ defineProps({
 
 <style scoped>
 .section-title {
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-8);
 }
 
 .section-title__index {
@@ -30,25 +30,25 @@ defineProps({
 
 .section-title__index::before {
   content: '';
-  width: 32px;
+  width: 28px;
   height: 2px;
   background: var(--color-gold);
 }
 
 .section-title__title {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   font-size: var(--fs-40);
 }
 
 .section-title__desc {
   max-width: 44em;
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
   color: var(--text-muted);
 }
 
 @media (max-width: 768px) {
   .section-title {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-6);
   }
 
   .section-title__title {

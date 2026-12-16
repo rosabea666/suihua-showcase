@@ -46,80 +46,69 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="details" class="drawer">
-      <div class="drawer__backdrop" @click="closeTeam"></div>
-      <aside
-        ref="panel"
-        class="drawer__panel"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="details.name"
-        tabindex="-1"
-      >
-        <button type="button" class="btn btn--ghost btn--small drawer__close" @click="closeTeam">
-          关闭
-        </button>
-        <img class="drawer__cover" :src="assetUrl(details.cover)" :alt="`${details.name} 封面`" />
-        <h2 class="drawer__name">{{ details.name }}</h2>
-        <p class="drawer__meta">{{ details.taskName }} · {{ details.college }}</p>
-        <dl class="drawer__facts">
-          <div>
-            <dt>队长</dt>
-            <dd>{{ details.leader }}</dd>
-          </div>
-          <div>
-            <dt>队员</dt>
-            <dd>{{ details.memberCount }} 人</dd>
-          </div>
-          <div>
-            <dt>实践时间</dt>
-            <dd>{{ formatPeriod(details.period) }}</dd>
-          </div>
-        </dl>
-        <p class="drawer__summary">{{ details.summary }}</p>
+    <Transition name="drawer">
+      <div v-if="details" class="drawer">
+        <div class="drawer__backdrop" @click="closeTeam"></div>
+        <aside
+          ref="panel"
+          class="drawer__panel"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="details.name"
+          tabindex="-1"
+        >
+          <button type="button" class="btn btn--ghost btn--small drawer__close" @click="closeTeam">
+            关闭
+          </button>
+          <img class="drawer__cover" :src="assetUrl(details.cover)" :alt="`${details.name} 封面`" />
+          <h2 class="drawer__name">{{ details.name }}</h2>
+          <p class="drawer__meta">{{ details.taskName }} · {{ details.college }}</p>
+          <dl class="drawer__facts">
+            <div>
+              <dt>队长</dt>
+              <dd>{{ details.leader }}</dd>
+            </div>
+            <div>
+              <dt>队员</dt>
+              <dd>{{ details.memberCount }} 人</dd>
+            </div>
+            <div>
+              <dt>实践时间</dt>
+              <dd>{{ formatPeriod(details.period) }}</dd>
+            </div>
+          </dl>
+          <p class="drawer__summary">{{ details.summary }}</p>
 
-        <h3 class="drawer__heading">主要成果</h3>
-        <ul class="drawer__list">
-          <li v-for="achievement in details.achievements" :key="achievement">{{ achievement }}</li>
-        </ul>
+          <h3 class="drawer__heading">主要成果</h3>
+          <ul class="drawer__list">
+            <li v-for="achievement in details.achievements" :key="achievement">{{ achievement }}</li>
+          </ul>
 
-        <h3 class="drawer__heading">对接单位</h3>
-        <ul class="drawer__list">
-          <li v-for="partner in details.partners" :key="partner.id">
-            {{ partner.name }}
-            <span class="drawer__muted">{{ partner.type }} · {{ partner.district }}</span>
-          </li>
-        </ul>
+          <h3 class="drawer__heading">对接单位</h3>
+          <ul class="drawer__list">
+            <li v-for="partner in details.partners" :key="partner.id">
+              {{ partner.name }}
+              <span class="drawer__muted">{{ partner.type }} · {{ partner.district }}</span>
+            </li>
+          </ul>
 
-        <h3 class="drawer__heading">实践点位与作用</h3>
-        <ul class="drawer__list">
-          <li v-for="visit in details.visits" :key="visit.id">
-            <p class="drawer__visit-title">
-              {{ visit.siteName }}
-              <span class="drawer__muted">{{ visit.district }} · {{ formatDate(visit.date) }}</span>
-            </p>
-            <p class="drawer__muted">{{ visit.role }}</p>
-          </li>
-        </ul>
-      </aside>
-    </div>
+          <h3 class="drawer__heading">实践点位与作用</h3>
+          <ul class="drawer__list">
+            <li v-for="visit in details.visits" :key="visit.id">
+              <p class="drawer__visit-title">
+                {{ visit.siteName }}
+                <span class="drawer__muted">{{ visit.district }} · {{ formatDate(visit.date) }}</span>
+              </p>
+              <p class="drawer__muted">{{ visit.role }}</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </Transition>
   </Teleport>
 </template>
 
 <style scoped>
-@keyframes drawer-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes drawer-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
 .drawer {
   position: fixed;
   inset: 0;
@@ -132,17 +121,35 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background: var(--backdrop);
-  animation: drawer-fade var(--dur-panel) var(--ease) both;
+  opacity: 1;
+  transition: opacity var(--dur-panel) var(--ease);
 }
 
 .drawer__panel {
   position: relative;
-  width: min(480px, 100%);
+  width: min(460px, 100%);
   height: 100%;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-6);
   overflow-y: auto;
   background: var(--bg-paper);
-  animation: drawer-rise var(--dur-panel) var(--ease) both;
+  box-shadow: -24px 0 60px -34px rgba(26, 29, 33, 0.55);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--dur-panel) var(--ease),
+    transform 360ms var(--ease);
+  will-change: opacity, transform;
+}
+
+.drawer-enter-from .drawer__backdrop,
+.drawer-leave-to .drawer__backdrop {
+  opacity: 0;
+}
+
+.drawer-enter-from .drawer__panel,
+.drawer-leave-to .drawer__panel {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0);
 }
 
 .drawer__close {
@@ -151,15 +158,15 @@ onBeforeUnmount(() => {
 
 .drawer__cover {
   width: 100%;
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   border-radius: var(--radius-card);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--bg-paper-alt);
   object-fit: cover;
 }
 
 .drawer__name {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   font-size: var(--fs-24);
 }
 
@@ -171,9 +178,9 @@ onBeforeUnmount(() => {
 
 .drawer__facts {
   display: grid;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  padding-block: var(--space-4);
+  gap: 6px;
+  margin-top: var(--space-3);
+  padding-block: var(--space-3);
   border-block: 1px solid var(--line);
   font-size: var(--fs-14);
 }
@@ -189,18 +196,18 @@ onBeforeUnmount(() => {
 }
 
 .drawer__summary {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
 }
 
 .drawer__heading {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   font-size: var(--fs-18);
 }
 
 .drawer__list {
   display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
+  gap: 10px;
+  margin-top: var(--space-2);
   font-size: var(--fs-14);
 }
 

@@ -36,11 +36,18 @@ const { openTeam } = useFilters()
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--color-white);
-  transition: border-color var(--dur-micro) var(--ease);
+  box-shadow: 0 0 0 rgba(31, 35, 40, 0);
+  transition:
+    transform var(--dur-panel) var(--ease),
+    border-color var(--dur-micro) var(--ease),
+    box-shadow var(--dur-panel) var(--ease);
 }
 
-.team-card:hover {
+.team-card:hover,
+.team-card:focus-within {
   border-color: var(--color-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 36px -28px rgba(31, 35, 40, 0.48);
 }
 
 .team-card__button {
@@ -54,19 +61,28 @@ const { openTeam } = useFilters()
   text-align: left;
 }
 
+.team-card__button:focus-visible {
+  outline-offset: -3px;
+}
+
 .team-card__cover {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--bg-paper-alt);
   object-fit: cover;
+  transition: transform 520ms var(--ease);
+}
+
+.team-card:hover .team-card__cover {
+  transform: scale(1.025);
 }
 
 .team-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-5);
+  gap: 6px;
+  padding: var(--space-4);
 }
 
 .team-card__name {
@@ -95,5 +111,16 @@ const { openTeam } = useFilters()
   color: var(--color-crimson);
   font-size: var(--fs-14);
   font-weight: var(--fw-semibold);
+}
+
+.team-card__more::after {
+  content: '→';
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform var(--dur-micro) var(--ease);
+}
+
+.team-card:hover .team-card__more::after {
+  transform: translateX(4px);
 }
 </style>

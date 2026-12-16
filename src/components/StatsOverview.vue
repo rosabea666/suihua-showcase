@@ -14,9 +14,14 @@ const items = [
 </script>
 
 <template>
-  <div class="stats container reveal">
+  <div class="stats container">
     <ul class="stats__grid">
-      <li v-for="item in items" :key="item.label" class="stats__item">
+      <li
+        v-for="(item, index) in items"
+        :key="item.label"
+        class="stats__item"
+        :style="{ '--stat-index': index }"
+      >
         <p class="stats__value">
           {{ item.value }}<span class="stats__unit">{{ item.unit }}</span>
         </p>
@@ -28,15 +33,20 @@ const items = [
 
 <style scoped>
 .stats {
-  padding-bottom: var(--section-y);
+  padding-bottom: var(--space-12);
 }
 
 .stats__grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: var(--space-6);
-  padding-block: var(--space-8);
+  gap: var(--space-5);
+  padding-block: var(--space-6);
   border-block: 1px solid var(--line);
+}
+
+.stats__item {
+  animation: stat-in 520ms var(--ease) both;
+  animation-delay: calc(180ms + var(--stat-index) * 55ms);
 }
 
 .stats__value {
@@ -55,14 +65,32 @@ const items = [
 }
 
 .stats__label {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   color: var(--text-muted);
   font-size: var(--fs-14);
 }
 
+@keyframes stat-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (max-width: 768px) {
+  .stats {
+    padding-bottom: var(--space-8);
+  }
+
   .stats__grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5) var(--space-4);
+    padding-block: var(--space-5);
   }
 
   .stats__value {
