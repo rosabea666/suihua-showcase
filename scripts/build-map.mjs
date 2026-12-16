@@ -3,21 +3,19 @@
 //
 // 用法：npm run map
 import { readFile, writeFile } from 'node:fs/promises'
-import { createProjector, pointInRing, round1 } from '../src/utils/geo.js'
+import { MAP_PAD, MAP_WIDTH } from '../src/config.js'
+import { bboxOfRings, createProjector, getRings, pointInRing, round1 } from '../src/utils/geo.js'
+import { DATA_DIR, GEO_FILE } from './lib/paths.mjs'
 
-const ROOT = new URL('../', import.meta.url)
-const SRC = new URL('src/data/geo/suihua-231200.json', ROOT)
-const OUT = new URL('src/data/map.generated.json', ROOT)
+const OUT = new URL('map.generated.json', DATA_DIR)
 
-const WIDTH = 1000
-const PAD = 20
 const SIMPLIFY_EPSILON = 0.5 // 像素：相邻点距离小于它就直接丢弃
 
 let raw
 try {
-  raw = JSON.parse(await readFile(SRC, 'utf8'))
+  raw = JSON.parse(await readFile(GEO_FILE, 'utf8'))
 } catch (error) {
-  console.error(`读取底图失败：${SRC.pathname}\n${error.message}`)
+  console.error(`读取底图失败：${GEO_FILE.pathname}\n${error.message}`)
   console.error('请先下载：curl -o src/data/geo/suihua-231200.json https://geo.datav.aliyun.com/areas_v3/bound/231200_full.json')
   process.exit(1)
 }
@@ -26,12 +24,6 @@ const features = raw.features ?? []
 if (features.length === 0) {
   console.error('底图里没有任何 feature，请重新下载底图文件')
   process.exit(1)
-}
-
-function getRings(feature) {
-  const { type, coordinates } = feature.geometry
-  const polygons = type === 'Polygon' ? [coordinates] : coordinates
-  return polygons.flat()
 }
 
 function simplifyRing(ring, epsilon) {
@@ -67,22 +59,8 @@ function ringCentroid(ring) {
   return { area: Math.abs(twiceArea) / 2, x: cx / (3 * twiceArea), y: cy / (3 * twiceArea) }
 }
 
-let lonMin = Infinity
-let lonMax = -Infinity
-let latMin = Infinity
-let latMax = -Infinity
-for (const feature of features) {
-  for (const ring of getRings(feature)) {
-    for (const [lon, lat] of ring) {
-      if (lon < lonMin) lonMin = lon
-      if (lon > lonMax) lonMax = lon
-      if (lat < latMin) latMin = lat
-      if (lat > latMax) latMax = lat
-    }
-  }
-}
-
-const projector = createProjector({ lonMin, lonMax, latMin, latMax }, { width: WIDTH, pad: PAD })
+const bbox = bboxOfRings(features.flatMap(getRings))
+const projector = createProjector(bbox, { width: MAP_WIDTH, pad: MAP_PAD })
 
 let rawPoints = 0
 let keptPoints = 0
@@ -120,11 +98,11 @@ const districts = features.map((feature) => {
 
 const height = Math.ceil(projector.height / 10) * 10
 const output = {
-  viewBox: `0 0 ${WIDTH} ${height}`,
-  width: WIDTH,
+  viewBox: `0 0 ${MAP_WIDTH} ${height}`,
+  width: MAP_WIDTH,
   height,
-  pad: PAD,
-  bbox: { lonMin, lonMax, latMin, latMax },
+  pad: MAP_PAD,
+  bbox,
   districts,
 }
 

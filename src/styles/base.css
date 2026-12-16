@@ -106,11 +106,11 @@ a {
 .btn--primary {
   border-color: var(--color-crimson);
   background: var(--color-crimson);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .btn--primary:hover {
-  background: #84161e;
+  background: var(--color-crimson-deep);
 }
 
 .btn--ghost:hover {
@@ -143,7 +143,7 @@ a {
   padding: var(--space-1) var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-btn);
-  background: #fff;
+  background: var(--color-white);
   font-size: var(--fs-14);
   transition: border-color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);
 }
@@ -155,7 +155,7 @@ a {
 .chip.is-active {
   border-color: var(--color-crimson);
   background: var(--color-crimson);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .chip__count {

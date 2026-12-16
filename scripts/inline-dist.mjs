@@ -4,8 +4,9 @@ import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { DIST_DIR } from './lib/paths.mjs'
 
-const DIST = new URL('../dist/', import.meta.url)
+const DIST = DIST_DIR
 const OUT = new URL('standalone.html', DIST)
 const MIME = {
   '.svg': 'image/svg+xml',

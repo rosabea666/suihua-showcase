@@ -8,7 +8,8 @@ const { map, teamsById, partnersById, visitsBySite } = useSiteData()
 const {
   selectedDistrict,
   selectedSiteId,
-  sitesByDistrict,
+  districtCounts,
+  districtSites: sites,
   selectDistrict,
   selectSite,
   openTeam,
@@ -17,10 +18,9 @@ const {
 const districts = computed(() =>
   map.districts.map((district) => ({
     name: district.name,
-    count: sitesByDistrict.value.get(district.name)?.length ?? 0,
+    count: districtCounts.value.get(district.name) ?? 0,
   })),
 )
-const sites = computed(() => sitesByDistrict.value.get(selectedDistrict.value) ?? [])
 const currentSite = computed(
   () => sites.value.find((site) => site.id === selectedSiteId.value) ?? null,
 )
@@ -107,7 +107,7 @@ const visits = computed(() =>
   padding: var(--space-6);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: #fff;
+  background: var(--color-white);
 }
 
 .site-panel__head {
@@ -145,7 +145,7 @@ const visits = computed(() =>
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-btn);
-  background: #fff;
+  background: var(--color-white);
   font-size: var(--fs-14);
   text-align: left;
   transition: border-color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);

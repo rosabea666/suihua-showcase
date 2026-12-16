@@ -1,41 +1,31 @@
 // 数据校验闸门：npm run check（npm run build 的前置步骤）。
 // 逐条校验外键、必填、枚举、id 格式、经纬度范围、封面文件是否存在，
 // 报错定位到「文件 + 第几条 + 字段」，坏数据上不了线。
-import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { pointInRing } from '../src/utils/geo.js'
-
-const ROOT = new URL('../', import.meta.url)
-const DATA_DIR = new URL('src/data/', ROOT)
-const PUBLIC_DIR = new URL('public/', ROOT)
+import { SECTION_IDS } from '../src/config.js'
+import { bboxOfRings, outerRing, pointInRing } from '../src/utils/geo.js'
+import { readJson } from './lib/json.mjs'
+import { DATA_DIR, GEO_FILE, PUBLIC_DIR } from './lib/paths.mjs'
+import { createReport } from './lib/report.mjs'
 
 // 下面这些枚举要和 README 里的说明保持一致，改这里就等于改规则
 const ID_PATTERN = /^[a-z0-9-]+$/
-const SECTION_IDS = ['overview', 'tasks', 'map']
 const TASK_ACCENTS = ['red', 'gold', 'ink']
 const SITE_TYPES = ['产业园区', '农业生产', '学校', '文化场馆', '社区', '乡村', '企业', '其他']
 const PARTNER_TYPES = ['党政机关', '事业单位', '企业', '学校', '社会组织', '村集体', '其他']
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
-const errors = []
-const warnings = []
+const report = createReport()
 
 function fail(file, label, field, message) {
-  errors.push(`${file} ${label}${field ? ` 字段 ${field}` : ''}：${message}`)
+  report.fail(`${file} ${label}${field ? ` 字段 ${field}` : ''}：${message}`)
 }
 
 function warn(message) {
-  warnings.push(message)
+  report.warn(message)
 }
 
-async function loadJson(name) {
-  try {
-    return JSON.parse(await readFile(new URL(name, DATA_DIR), 'utf8'))
-  } catch (error) {
-    console.error(`✗ 读取 src/data/${name} 失败：${error.message}`)
-    process.exit(1)
-  }
-}
+const loadJson = (name) => readJson(new URL(name, DATA_DIR), `src/data/${name}`)
 
 function each(file, records, check) {
   records.forEach((record, index) => {
@@ -109,30 +99,13 @@ const [meta, tasks, teams, sites, partners, visits, geo] = await Promise.all([
   loadJson('sites.json'),
   loadJson('partners.json'),
   loadJson('visits.json'),
-  loadJson('geo/suihua-231200.json'),
+  readJson(GEO_FILE, 'src/data/geo/suihua-231200.json'),
 ])
 
-const districtRings = new Map(
-  geo.features.map((feature) => {
-    const { type, coordinates } = feature.geometry
-    const polygons = type === 'Polygon' ? [coordinates] : coordinates
-    return [feature.properties.name, polygons[0][0]]
-  }),
-)
+const districtRings = new Map(geo.features.map((feature) => [feature.properties.name, outerRing(feature)]))
 const districtNames = [...districtRings.keys()]
 
-let lonMin = Infinity
-let lonMax = -Infinity
-let latMin = Infinity
-let latMax = -Infinity
-for (const ring of districtRings.values()) {
-  for (const [lon, lat] of ring) {
-    if (lon < lonMin) lonMin = lon
-    if (lon > lonMax) lonMax = lon
-    if (lat < latMin) latMin = lat
-    if (lat > latMax) latMax = lat
-  }
-}
+const { lonMin, lonMax, latMin, latMax } = bboxOfRings(districtRings.values())
 
 const taskIds = new Set(tasks.map((task) => task.id))
 const teamIds = new Set(teams.map((team) => team.id))
@@ -292,19 +265,11 @@ for (const site of sites) {
 }
 
 // ---------- 输出 ----------
-if (warnings.length > 0) {
-  console.log(`提示（共 ${warnings.length} 条，不影响构建）：`)
-  warnings.forEach((message) => console.log(`  · ${message}`))
-}
-
-if (errors.length > 0) {
-  console.error(`✗ 数据校验未通过，共 ${errors.length} 处问题：`)
-  errors.forEach((message, index) => console.error(`  ${index + 1}. ${message}`))
-  process.exit(1)
-}
-
 const coveredDistricts = new Set(sites.map((site) => site.district)).size
-console.log(
-  `✔ 数据校验通过：${tasks.length} 个任务 · ${teams.length} 支队伍 · ${sites.length} 个点位 · ` +
+report.finish({
+  label: '数据校验',
+  warningLabel: '提示',
+  success:
+    `✔ 数据校验通过：${tasks.length} 个任务 · ${teams.length} 支队伍 · ${sites.length} 个点位 · ` +
     `${partners.length} 家单位 · ${visits.length} 条到访记录 · 覆盖 ${coveredDistricts} 个县市区`,
-)
+})

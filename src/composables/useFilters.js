@@ -15,6 +15,12 @@ const visibleSites = computed(() =>
   filterSitesByTask(positionedSites, visits, teams, selectedTaskId.value),
 )
 const sitesByDistrict = computed(() => groupBy(visibleSites.value, 'district'))
+// 地图和右侧面板都从这里取「当前选中的区县有哪些点位、每个区县有几个点位」，
+// 避免两个组件各算一遍后口径不一致。
+const districtSites = computed(() => sitesByDistrict.value.get(selectedDistrict.value) ?? [])
+const districtCounts = computed(
+  () => new Map([...sitesByDistrict.value].map(([name, list]) => [name, list.length])),
+)
 const activeTeam = computed(() => teamsById.get(activeTeamId.value) ?? null)
 
 function selectTask(taskId) {
@@ -48,6 +54,8 @@ export function useFilters() {
     visibleTeams,
     visibleSites,
     sitesByDistrict,
+    districtSites,
+    districtCounts,
     activeTeam,
     selectTask,
     selectDistrict,

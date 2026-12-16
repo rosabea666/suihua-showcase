@@ -22,11 +22,11 @@ const { meta } = useSiteData()
 .site-footer {
   padding-block: var(--space-12);
   background: var(--ink);
-  color: #e4dfd6;
+  color: var(--footer-text);
 }
 
 .site-footer__name {
-  color: #fff;
+  color: var(--color-white);
   font-family: var(--font-serif);
   font-size: var(--fs-18);
   font-weight: var(--fw-semibold);
@@ -40,8 +40,8 @@ const { meta } = useSiteData()
 .site-footer__disclaimer {
   margin-top: var(--space-6);
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(228, 223, 214, 0.2);
-  color: #b8b3a9;
+  border-top: 1px solid var(--footer-rule);
+  color: var(--footer-muted);
   font-size: var(--fs-12);
 }
 

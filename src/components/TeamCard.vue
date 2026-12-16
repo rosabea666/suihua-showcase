@@ -35,7 +35,7 @@ const { openTeam } = useFilters()
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: #fff;
+  background: var(--color-white);
   transition: border-color var(--dur-micro) var(--ease);
 }
 

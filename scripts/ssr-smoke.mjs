@@ -4,20 +4,19 @@
 import { createServer } from 'vite'
 import { createSSRApp } from 'vue'
 import { renderToString } from '@vue/server-renderer'
-import { readFile } from 'node:fs/promises'
+import { readJson } from './lib/json.mjs'
+import { DATA_DIR } from './lib/paths.mjs'
+import { createReport } from './lib/report.mjs'
 
-const DATA = new URL('../src/data/', import.meta.url)
-const readJson = async (name) => JSON.parse(await readFile(new URL(name, DATA), 'utf8'))
+const loadData = (name) => readJson(new URL(name, DATA_DIR), `src/data/${name}`)
 const [teams, tasks, map] = await Promise.all([
-  readJson('teams.json'),
-  readJson('tasks.json'),
-  readJson('map.generated.json'),
+  loadData('teams.json'),
+  loadData('tasks.json'),
+  loadData('map.generated.json'),
 ])
 
-const problems = []
-function expect(condition, message) {
-  if (!condition) problems.push(message)
-}
+const report = createReport()
+const expect = (condition, message) => report.expect(condition, message)
 
 async function render(App) {
   const context = {}
@@ -65,12 +64,7 @@ try {
   await server.close()
 }
 
-if (problems.length > 0) {
-  console.error(`✗ SSR 冒烟测试未通过，共 ${problems.length} 处问题：`)
-  problems.forEach((message, index) => console.error(`  ${index + 1}. ${message}`))
-  process.exit(1)
-}
-
-console.log(
-  `✔ SSR 冒烟测试通过：${teams.length} 支队伍、${tasks.length} 个任务、${map.districts.length} 个区县都渲染出来了`,
-)
+report.finish({
+  label: 'SSR 冒烟测试',
+  success: `✔ SSR 冒烟测试通过：${teams.length} 支队伍、${tasks.length} 个任务、${map.districts.length} 个区县都渲染出来了`,
+})

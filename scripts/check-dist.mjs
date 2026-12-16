@@ -3,33 +3,29 @@
 // 封面图数量与 JSON 引用一致、体积没有超标。
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-
-const ROOT = new URL('../', import.meta.url)
-const DIST = new URL('dist/', ROOT)
-const DATA = new URL('src/data/', ROOT)
+import { readJson } from './lib/json.mjs'
+import { DATA_DIR, DIST_DIR } from './lib/paths.mjs'
+import { createReport } from './lib/report.mjs'
 
 const JS_LIMIT = 400 * 1024
 const CSS_LIMIT = 150 * 1024
 
-const problems = []
+const report = createReport()
+const fail = (message) => report.fail(message)
 
-function fail(message) {
-  problems.push(message)
-}
-
-if (!existsSync(new URL('index.html', DIST))) {
+if (!existsSync(new URL('index.html', DIST_DIR))) {
   console.error('✗ 找不到 dist/index.html，请先执行 npm run build')
   process.exit(1)
 }
 
-const readJson = async (name) => JSON.parse(await readFile(new URL(name, DATA), 'utf8'))
+const loadData = (name) => readJson(new URL(name, DATA_DIR), `src/data/${name}`)
 const [teams, tasks, map] = await Promise.all([
-  readJson('teams.json'),
-  readJson('tasks.json'),
-  readJson('map.generated.json'),
+  loadData('teams.json'),
+  loadData('tasks.json'),
+  loadData('map.generated.json'),
 ])
 
-const html = await readFile(new URL('index.html', DIST), 'utf8')
+const html = await readFile(new URL('index.html', DIST_DIR), 'utf8')
 if (!html.includes('<div id="app">')) fail('dist/index.html 里没有 <div id="app">')
 
 // 脚本、样式、图标必须是相对路径，否则挂到子路径下会 404
@@ -56,7 +52,8 @@ function contains(text, needle) {
   return text.includes(escaped)
 }
 
-const assetNames = existsSync(new URL('assets/', DIST)) ? await readdir(new URL('assets/', DIST)) : []
+const assetsDir = new URL('assets/', DIST_DIR)
+const assetNames = existsSync(assetsDir) ? await readdir(assetsDir) : []
 const jsNames = assetNames.filter((name) => name.endsWith('.js'))
 const cssNames = assetNames.filter((name) => name.endsWith('.css'))
 
@@ -65,12 +62,12 @@ if (cssNames.length === 0) fail('dist/assets 下没有 CSS 文件')
 
 let bundle = ''
 for (const name of jsNames) {
-  bundle += await readFile(new URL(`assets/${name}`, DIST), 'utf8')
+  bundle += await readFile(new URL(`assets/${name}`, DIST_DIR), 'utf8')
 }
 
 let styles = ''
 for (const name of cssNames) {
-  styles += await readFile(new URL(`assets/${name}`, DIST), 'utf8')
+  styles += await readFile(new URL(`assets/${name}`, DIST_DIR), 'utf8')
 }
 
 // 样式里不引入外部字体或图片（Web Font 会拖慢首屏，微信里也容易出问题）
@@ -94,9 +91,9 @@ for (const district of map.districts) {
 // 封面图：JSON 引用的必须都在产物里，产物里也不能有多余的
 const covers = new Set(teams.map((team) => team.cover))
 for (const cover of covers) {
-  if (!existsSync(new URL(cover, DIST))) fail(`产物缺少封面图 dist/${cover}`)
+  if (!existsSync(new URL(cover, DIST_DIR))) fail(`产物缺少封面图 dist/${cover}`)
 }
-const coverDir = new URL('images/teams/', DIST)
+const coverDir = new URL('images/teams/', DIST_DIR)
 const builtCovers = existsSync(coverDir) ? (await readdir(coverDir)).map((name) => `images/teams/${name}`) : []
 const extra = builtCovers.filter((cover) => !covers.has(cover))
 if (extra.length > 0) {
@@ -104,20 +101,16 @@ if (extra.length > 0) {
 }
 
 // 体积阈值
-const sizeOf = async (name) => (await stat(new URL(`assets/${name}`, DIST))).size
+const sizeOf = async (name) => (await stat(new URL(`assets/${name}`, DIST_DIR))).size
 const jsSize = (await Promise.all(jsNames.map(sizeOf))).reduce((sum, size) => sum + size, 0)
 const cssSize = (await Promise.all(cssNames.map(sizeOf))).reduce((sum, size) => sum + size, 0)
 if (jsSize > JS_LIMIT) fail(`JS 体积 ${(jsSize / 1024).toFixed(1)}KB，超过 ${JS_LIMIT / 1024}KB`)
 if (cssSize > CSS_LIMIT) fail(`CSS 体积 ${(cssSize / 1024).toFixed(1)}KB，超过 ${CSS_LIMIT / 1024}KB`)
 
-if (problems.length > 0) {
-  console.error(`✗ 产物检查未通过，共 ${problems.length} 处问题：`)
-  problems.forEach((message, index) => console.error(`  ${index + 1}. ${message}`))
-  process.exit(1)
-}
-
-console.log(
-  `✔ 产物检查通过：${jsNames.length} 个 JS（${(jsSize / 1024).toFixed(1)}KB）、` +
+report.finish({
+  label: '产物检查',
+  success:
+    `✔ 产物检查通过：${jsNames.length} 个 JS（${(jsSize / 1024).toFixed(1)}KB）、` +
     `${cssNames.length} 个 CSS（${(cssSize / 1024).toFixed(1)}KB）、${builtCovers.length} 张封面图，` +
     `${map.districts.length} 个区县路径都在 bundle 里`,
-)
+})

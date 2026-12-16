@@ -14,6 +14,7 @@ import TeamDrawer from './components/TeamDrawer.vue'
 import { useSiteData } from './composables/useSiteData.js'
 import { useFilters } from './composables/useFilters.js'
 import { groupBy } from './utils/derive.js'
+import { SECTION } from './config.js'
 
 const { tasks, chartItems } = useSiteData()
 const { selectedTaskId, visibleTeams } = useFilters()
@@ -27,12 +28,12 @@ const teamsByTask = computed(() => groupBy(visibleTeams.value, 'taskId'))
 <template>
   <SiteHeader />
   <main>
-    <section id="overview" class="section section--hero">
+    <section :id="SECTION.overview" class="section section--hero">
       <HeroSection />
       <StatsOverview />
     </section>
 
-    <section id="tasks" class="section">
+    <section :id="SECTION.tasks" class="section">
       <div class="container">
         <SectionTitle
           index="01"
@@ -50,7 +51,7 @@ const teamsByTask = computed(() => groupBy(visibleTeams.value, 'taskId'))
       </div>
     </section>
 
-    <section id="map" class="section section--alt">
+    <section :id="SECTION.map" class="section section--alt">
       <div class="container">
         <SectionTitle
           index="02"

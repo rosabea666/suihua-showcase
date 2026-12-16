@@ -9,5 +9,10 @@ export default defineConfig({
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 500,
+    // CSS 压缩走 esbuild 而非 Vite 8 默认的 lightningcss：
+    // lightningcss 上游不发布 openharmony 构建，其二进制依赖 libgcc_s.so.1，
+    // OpenHarmony（musl）系统没有该库，dlopen 直接失败。
+    // esbuild 有官方 @esbuild/openharmony-arm64 绑定，两种平台都能跑。
+    cssMinify: 'esbuild',
   },
 })

@@ -1,15 +1,16 @@
 <script setup>
-import { computed } from 'vue'
 import { useSiteData } from '../composables/useSiteData.js'
 import { useFilters } from '../composables/useFilters.js'
 
 const { map, meta } = useSiteData()
-const { selectedDistrict, selectedSiteId, sitesByDistrict, selectDistrict, selectSite } = useFilters()
-
-const counts = computed(
-  () => new Map([...sitesByDistrict.value].map(([name, list]) => [name, list.length])),
-)
-const districtSites = computed(() => sitesByDistrict.value.get(selectedDistrict.value) ?? [])
+const {
+  selectedDistrict,
+  selectedSiteId,
+  districtCounts: counts,
+  districtSites,
+  selectDistrict,
+  selectSite,
+} = useFilters()
 </script>
 
 <template>
@@ -76,7 +77,7 @@ const districtSites = computed(() => sitesByDistrict.value.get(selectedDistrict.
   padding: var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: #fff;
+  background: var(--color-white);
 }
 
 .practice-map__svg {
@@ -87,18 +88,18 @@ const districtSites = computed(() => sitesByDistrict.value.get(selectedDistrict.
 
 .practice-map__district {
   fill: var(--bg-paper-alt);
-  stroke: #fff;
+  stroke: var(--color-white);
   stroke-width: 1.5;
   cursor: pointer;
   transition: fill var(--dur-micro) var(--ease);
 }
 
 .practice-map__district:hover {
-  fill: #e9e4da;
+  fill: var(--map-district-hover);
 }
 
 .practice-map__district.is-empty {
-  fill: #f7f5f1;
+  fill: var(--map-district-empty);
 }
 
 .practice-map__district.is-selected {
@@ -119,7 +120,7 @@ const districtSites = computed(() => sitesByDistrict.value.get(selectedDistrict.
 }
 
 .practice-map__badge-bg {
-  fill: #fff;
+  fill: var(--color-white);
   stroke: var(--color-gold);
   stroke-width: 1.5;
 }
@@ -142,7 +143,7 @@ const districtSites = computed(() => sitesByDistrict.value.get(selectedDistrict.
 
 .practice-map__dot {
   fill: var(--color-crimson);
-  stroke: #fff;
+  stroke: var(--color-white);
   stroke-width: 2;
 }
 

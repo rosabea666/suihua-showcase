@@ -1,13 +1,43 @@
-// 底图与点位共用的坐标工具：构建期脚本（build-map.mjs）和运行期组件都从这里取算法，
+// 底图与点位共用的坐标工具：构建期脚本（build-map.mjs / check-data.mjs）和运行期组件都从这里取算法，
 // 保证区县轮廓和点位落在同一套坐标里。
+import { MAP_PAD, MAP_WIDTH } from '../config.js'
 
 export function round1(value) {
   return Math.round(value * 10) / 10
 }
 
+// GeoJSON 的 Polygon / MultiPolygon 统一摊平成「环」的列表，脚本里不用各写一遍。
+export function getRings(feature) {
+  const { type, coordinates } = feature.geometry
+  const polygons = type === 'Polygon' ? [coordinates] : coordinates
+  return polygons.flat()
+}
+
+// 第一个多边形的外环：判定坐标落在哪个区县、算全市范围都用它。
+export function outerRing(feature) {
+  return getRings(feature)[0]
+}
+
+// 环集合的经纬度包围盒。rings 可以是数组，也可以是 Map.values() 这类可迭代对象。
+export function bboxOfRings(rings) {
+  let lonMin = Infinity
+  let lonMax = -Infinity
+  let latMin = Infinity
+  let latMax = -Infinity
+  for (const ring of rings) {
+    for (const [lon, lat] of ring) {
+      if (lon < lonMin) lonMin = lon
+      if (lon > lonMax) lonMax = lon
+      if (lat < latMin) latMin = lat
+      if (lat > latMax) latMax = lat
+    }
+  }
+  return { lonMin, lonMax, latMin, latMax }
+}
+
 // 等距圆柱投影 + 纬度余弦校正，县域尺度足够。
 // 内容区宽度 = width - pad * 2，四周留 pad 像素。
-export function createProjector(bbox, { width = 1000, pad = 20 } = {}) {
+export function createProjector(bbox, { width = MAP_WIDTH, pad = MAP_PAD } = {}) {
   const { lonMin, lonMax, latMin, latMax } = bbox
   const lat0 = (latMin + latMax) / 2
   const cosLat0 = Math.cos((lat0 * Math.PI) / 180)

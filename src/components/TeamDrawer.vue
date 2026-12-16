@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
 .drawer__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(26, 29, 33, 0.45);
+  background: var(--backdrop);
   animation: drawer-fade var(--dur-panel) var(--ease) both;
 }
 

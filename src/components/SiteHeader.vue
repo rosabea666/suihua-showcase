@@ -1,6 +1,7 @@
 <script setup>
 import { useSiteData } from '../composables/useSiteData.js'
 import { useSectionScroll } from '../composables/useSectionScroll.js'
+import { SECTION } from '../config.js'
 
 const { meta } = useSiteData()
 const { activeId, scrollTo } = useSectionScroll()
@@ -9,7 +10,7 @@ const { activeId, scrollTo } = useSectionScroll()
 <template>
   <header class="site-header">
     <div class="container site-header__inner">
-      <button type="button" class="site-header__brand" @click="scrollTo('overview')">
+      <button type="button" class="site-header__brand" @click="scrollTo(SECTION.overview)">
         <span class="site-header__mark" aria-hidden="true"></span>
         <span class="site-header__name">{{ meta.siteName }}</span>
         <span class="site-header__sub">{{ meta.siteSubtitle }}</span>
@@ -36,7 +37,10 @@ const { activeId, scrollTo } = useSectionScroll()
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: rgba(250, 248, 245, 0.92);
+  background: var(--bg-paper-translucent);
+  /* 显式保留前缀：Safari 18 之前只认 -webkit-backdrop-filter，
+     lightningcss 会自动补，esbuild 不会。写死后两种压缩器输出一致。 */
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 

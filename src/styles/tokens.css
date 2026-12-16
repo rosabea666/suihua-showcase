@@ -5,15 +5,28 @@
 :root {
   /* 色值 */
   --color-crimson: #9e1b24;
+  --color-crimson-deep: #84161e;
   --color-crimson-soft: #fbf1f1;
   --color-gold: #c2a05a;
   --color-gold-deep: #8c6b2f;
+  --color-white: #fff;
   --bg-paper: #faf8f5;
   --bg-paper-alt: #f2efe9;
+  --bg-paper-translucent: rgba(250, 248, 245, 0.92);
   --text-main: #1f2328;
   --text-muted: #5b6169;
   --line: #e4dfd6;
   --ink: #1a1d21;
+  --backdrop: rgba(26, 29, 33, 0.45);
+
+  /* 地图 */
+  --map-district-hover: #e9e4da;
+  --map-district-empty: #f7f5f1;
+
+  /* 页脚（深色底上的文字层级） */
+  --footer-text: #e4dfd6;
+  --footer-muted: #b8b3a9;
+  --footer-rule: rgba(228, 223, 214, 0.2);
 
   /* 字体：不引入 Web Font 文件 */
   --font-sans: 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
