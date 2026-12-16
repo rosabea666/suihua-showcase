@@ -166,6 +166,23 @@ curl -o src/data/geo/suihua-231200.json https://geo.datav.aliyun.com/areas_v3/bo
 
 ## 部署
 
+### GitHub Pages
+
+仓库已配置 `.github/workflows/deploy-pages.yml`。推送到 `main` 或手动触发工作流后，
+GitHub Actions 会在云端执行 `npm ci` 和 `npm run verify`，再把 `dist/` 发布到 GitHub Pages。
+
+首次启用时：
+
+1. 打开仓库的 **Settings → Pages**，在 **Build and deployment → Source** 选择 **GitHub Actions**。
+2. 将工作流文件提交并推送到 `main`；也可以在 **Actions → Deploy GitHub Pages** 中手动运行。
+3. 等待 `build` 与 `deploy` 两个任务都显示成功。
+4. 本站地址为 `https://rosabea666.github.io/suihua-showcase/`。
+
+工作流使用最新稳定主版本的官方 Actions，并锁定 Node.js 24 与 npm 缓存。
+页面资源继续使用相对路径，因此同一份构建产物也可以部署到自定义域名或学校子路径。
+
+### 路径与其他部署方式
+
 - `vite.config.js` 里 `base` 默认是相对路径 `./`，同一份产物既能放根路径，也能挂到学校已备案域名的子路径。
 - **访问地址必须以 `/` 结尾**（`.../site/` 而不是 `.../site`），否则相对资源会解析到上一级。
 - 需要绝对路径时：`VITE_BASE=/site/ npm run build`。
