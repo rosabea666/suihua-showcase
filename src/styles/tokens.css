@@ -1,55 +1,96 @@
-/* 全站视觉系统的唯一入口：美工改这里，不用动组件。
-   用量上限：绛红 ≤10%（主按钮/装饰线/当前态），哑金 ≤5%（编号/2px 细线/徽标描边）。
-   验收判据：截图去色后红金都消失、层级依然清楚，才算合格。 */
+/* 全站视觉系统的唯一入口：政务成熟沉稳 × 青年创意活力。
+   主调：政务绛红 + 深邃青墨 + 荣誉哑金 + 宣纸雅白；
+   四个任务赋予独立高辨识色系，用于数据看板与数字实践地图。 */
 
 :root {
-  /* 色值 */
+  /* 品牌与政务主色 */
   --color-crimson: #9e1b24;
-  --color-crimson-deep: #84161e;
-  --color-crimson-soft: #fbf1f1;
-  --color-gold: #c2a05a;
-  --color-gold-deep: #8c6b2f;
-  --color-white: #fff;
-  --bg-paper: #faf8f5;
-  --bg-paper-alt: #f2efe9;
-  --bg-paper-translucent: rgba(250, 248, 245, 0.92);
-  --text-main: #1f2328;
-  --text-muted: #5b6169;
-  --line: #e4dfd6;
-  --ink: #1a1d21;
-  --backdrop: rgba(26, 29, 33, 0.45);
+  --color-crimson-deep: #78121a;
+  --color-crimson-dark: #450c14;
+  --color-crimson-soft: #fcf1f1;
+  --color-crimson-glow: rgba(158, 27, 36, 0.16);
 
-  /* 地图 */
-  --map-district-hover: #e9e4da;
-  --map-district-empty: #f7f5f1;
+  --color-navy: #122136;
+  --color-navy-mid: #1d3554;
+  --color-navy-soft: #eef3f8;
 
-  /* 页脚（深色底上的文字层级） */
-  --footer-text: #e4dfd6;
-  --footer-muted: #b8b3a9;
-  --footer-rule: rgba(228, 223, 214, 0.2);
+  --color-gold: #c69f55;
+  --color-gold-light: #e7cf9a;
+  --color-gold-deep: #8b6829;
+  --color-gold-soft: #faf5e8;
 
-  /* 字体：不引入 Web Font 文件 */
+  /* 四个主要任务独立语义色（图表与实践地图共用） */
+  --task-1: #a41d29;
+  --task-1-soft: #fceff0;
+  --task-2: #b88324;
+  --task-2-soft: #fbf4e4;
+  --task-3: #1b606e;
+  --task-3-soft: #ebf5f7;
+  --task-4: #224a78;
+  --task-4-soft: #edf3fa;
+
+  /* 中性色与纸面层次 */
+  --color-white: #ffffff;
+  --bg-paper: #f7f5f0;
+  --bg-paper-alt: #efece4;
+  --bg-paper-translucent: rgba(247, 245, 240, 0.9);
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #faf9f6;
+
+  --text-main: #18202c;
+  --text-secondary: #3f4a59;
+  --text-muted: #5d6775;
+  --line: rgba(18, 33, 54, 0.1);
+  --line-strong: rgba(18, 33, 54, 0.18);
+  --ink: #121c2a;
+  --backdrop: rgba(12, 20, 32, 0.56);
+
+  /* 地图热力分级与画布 */
+  --map-bg: #f9f7f2;
+  --map-grid: rgba(18, 33, 54, 0.055);
+  --map-district-empty: #f3f0e8;
+  --map-district-low: #ebe4d6;
+  --map-district-mid: #e1d5c0;
+  --map-district-high: #d7c3a6;
+  --map-district-hover: #f6e6e7;
+  --map-shadow: rgba(18, 33, 54, 0.14);
+
+  /* 阴影层级 */
+  --shadow-xs: 0 2px 8px -4px rgba(18, 33, 54, 0.1);
+  --shadow-sm: 0 10px 26px -16px rgba(18, 33, 54, 0.22), 0 2px 6px -2px rgba(18, 33, 54, 0.06);
+  --shadow-md: 0 20px 44px -24px rgba(18, 33, 54, 0.28), 0 4px 12px -4px rgba(18, 33, 54, 0.08);
+  --shadow-lg: 0 28px 64px -28px rgba(12, 20, 32, 0.42);
+
+  /* 页脚 */
+  --footer-text: #e6e2d8;
+  --footer-muted: #a6b0bc;
+  --footer-rule: rgba(230, 226, 216, 0.16);
+
+  /* 字体：纯系统字族，零外链字体 */
   --font-sans: 'HarmonyOS Sans SC', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
   --font-serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
 
-  /* 字号阶梯 */
+  /* 字号阶梯（结合流体排版） */
   --fs-12: 12px;
+  --fs-13: 13px;
   --fs-14: 14px;
+  --fs-15: 15px;
   --fs-16: 16px;
   --fs-18: 18px;
   --fs-20: 20px;
-  --fs-24: 24px;
-  --fs-32: 32px;
-  --fs-40: 40px;
-  --fs-56: 56px;
-  --fs-72: 72px;
+  --fs-24: clamp(20px, 2vw, 24px);
+  --fs-32: clamp(24px, 3vw, 32px);
+  --fs-40: clamp(28px, 3.6vw, 40px);
+  --fs-56: clamp(32px, 4.6vw, 54px);
 
   /* 行高与字重 */
-  --lh-body: 1.68;
-  --lh-title: 1.3;
-  --lh-number: 1.1;
+  --lh-body: 1.7;
+  --lh-title: 1.26;
+  --lh-number: 1.08;
   --fw-regular: 400;
+  --fw-medium: 500;
   --fw-semibold: 600;
+  --fw-bold: 700;
 
   /* 间距：4px 基数 */
   --space-1: 4px;
@@ -62,31 +103,31 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-24: 96px;
 
   /* 圆角 */
-  --radius-card: 12px;
-  --radius-btn: 8px;
-  --radius-tag: 4px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
+  --radius-btn: 9px;
+  --radius-tag: 6px;
+  --radius-pill: 999px;
 
-  /* 动效：以透明度和小幅位移为主，避免大幅弹跳与长时间动画 */
+  /* 动效曲线与节奏 */
   --dur-micro: 180ms;
-  --dur-panel: 300ms;
-  --dur-enter: 560ms;
+  --dur-panel: 320ms;
+  --dur-enter: 620ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
 
-  /* 布局 */
-  --container: 1160px;
-  --section-y: 72px;
-  --header-h: 60px;
+  /* 布局比例 */
+  --container: 1260px;
+  --section-y: clamp(56px, 6.5vw, 88px);
+  --header-h: 66px;
+  --mobile-nav-h: 62px;
 }
 
 @media (max-width: 768px) {
   :root {
-    --section-y: 48px;
-    /* 窄屏页头折成两行（站名一行、导航一行） */
-    --header-h: 96px;
+    --header-h: 56px;
   }
 }

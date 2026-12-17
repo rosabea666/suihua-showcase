@@ -1,17 +1,18 @@
 {
   "siteName": "「强国行」绥化赋能站",
-  "siteSubtitle": "成果展示站",
-  "heroLead": "本站汇总各实践队伍围绕四个主要任务开展的工作，以及队伍走访的实践点位与对接单位。当前内容为占位示例，请替换为真实成果。",
+  "siteSubtitle": "校地协同实践成果展示平台",
+  "heroLead": "立足黑龙江绥化全域十县市区，系统呈现各实践队伍围绕“产业振兴、教育帮扶、文化传承、基层治理”四大任务开展的实地调研、点位赋能与校地对接成果。（当前为示例数据，替换 JSON 即可同步全站更新）",
   "heroActions": [
-    { "label": "浏览任务成果", "target": "tasks", "primary": true },
-    { "label": "查看实践地图", "target": "map", "primary": false }
+    { "label": "浏览四大任务成果", "target": "tasks", "primary": true },
+    { "label": "进入数字实践地图", "target": "map", "primary": false }
   ],
   "nav": [
-    { "label": "概览", "target": "overview" },
-    { "label": "主要任务", "target": "tasks" },
-    { "label": "实践地图", "target": "map" }
+    { "label": "成果概览", "target": "overview" },
+    { "label": "四大任务", "target": "tasks" },
+    { "label": "实践地图", "target": "map" },
+    { "label": "平台蓝图", "target": "vision" }
   ],
-  "footerNote": "占位页脚说明：可填写项目简介、联系方式或主办单位。",
+  "footerNote": "「强国行」绥化赋能站专项实践展示平台 · 面向校地协同育人与基层赋能成果归档展示（支持 JSON 零代码维护更新）。",
   "mapDisclaimer": "底图数据来源：高德开放平台 DataV.GeoAtlas（绥化市行政区划），仅作成果展示示意图，非标准地图，不作为行政界线依据",
   "icp": "",
   "icpUrl": "https://beian.miit.gov.cn/"

@@ -8,6 +8,7 @@ export const SECTION = {
   overview: 'overview',
   tasks: 'tasks',
   map: 'map',
+  vision: 'vision',
 }
 
 export const SECTION_IDS = Object.values(SECTION)

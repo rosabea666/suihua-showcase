@@ -17,7 +17,13 @@
       "labelX": 598,
       "labelY": 516.7,
       "centerX": 572.2,
-      "centerY": 578
+      "centerY": 578,
+      "bounds": {
+        "x": 424,
+        "y": 373.4,
+        "width": 249.4,
+        "height": 323.5
+      }
     },
     {
       "name": "望奎县",
@@ -26,7 +32,13 @@
       "labelX": 466.5,
       "labelY": 449,
       "centerX": 439.9,
-      "centerY": 502.2
+      "centerY": 502.2,
+      "bounds": {
+        "x": 360.2,
+        "y": 384.5,
+        "width": 212.1,
+        "height": 230.1
+      }
     },
     {
       "name": "兰西县",
@@ -35,7 +47,13 @@
       "labelX": 367.7,
       "labelY": 667.9,
       "centerX": 389,
-      "centerY": 721.4
+      "centerY": 721.4,
+      "bounds": {
+        "x": 239.2,
+        "y": 575.7,
+        "width": 242,
+        "height": 226.2
+      }
     },
     {
       "name": "青冈县",
@@ -44,7 +62,13 @@
       "labelX": 300.4,
       "labelY": 499.7,
       "centerX": 342.8,
-      "centerY": 558.3
+      "centerY": 558.3,
+      "bounds": {
+        "x": 135.6,
+        "y": 391.7,
+        "width": 276.2,
+        "height": 245.2
+      }
     },
     {
       "name": "庆安县",
@@ -53,7 +77,13 @@
       "labelX": 742.8,
       "labelY": 545.4,
       "centerX": 707.8,
-      "centerY": 484.8
+      "centerY": 484.8,
+      "bounds": {
+        "x": 633.8,
+        "y": 206.4,
+        "width": 346.2,
+        "height": 421.4
+      }
     },
     {
       "name": "明水县",
@@ -62,7 +92,13 @@
       "labelX": 216.2,
       "labelY": 378.9,
       "centerX": 289.4,
-      "centerY": 368.7
+      "centerY": 368.7,
+      "bounds": {
+        "x": 126.9,
+        "y": 293.9,
+        "width": 303.7,
+        "height": 133.6
+      }
     },
     {
       "name": "绥棱县",
@@ -71,7 +107,13 @@
       "labelX": 761.4,
       "labelY": 218.5,
       "centerX": 603.6,
-      "centerY": 344.4
+      "centerY": 344.4,
+      "bounds": {
+        "x": 572.8,
+        "y": 20,
+        "width": 354.5,
+        "height": 401.2
+      }
     },
     {
       "name": "安达市",
@@ -80,7 +122,13 @@
       "labelX": 166.7,
       "labelY": 609.6,
       "centerX": 138.5,
-      "centerY": 663.5
+      "centerY": 663.5,
+      "bounds": {
+        "x": 20,
+        "y": 433.9,
+        "width": 273.7,
+        "height": 380.2
+      }
     },
     {
       "name": "肇东市",
@@ -89,7 +137,13 @@
       "labelX": 243.6,
       "labelY": 826.8,
       "centerX": 311.3,
-      "centerY": 793.7
+      "centerY": 793.7,
+      "bounds": {
+        "x": 140.3,
+        "y": 656.9,
+        "width": 268.8,
+        "height": 350.7
+      }
     },
     {
       "name": "海伦市",
@@ -98,7 +152,13 @@
       "labelX": 503.8,
       "labelY": 282.8,
       "centerX": 566.6,
-      "centerY": 263.1
+      "centerY": 263.1,
+      "bounds": {
+        "x": 373.1,
+        "y": 118.5,
+        "width": 398.5,
+        "height": 334.5
+      }
     }
   ]
 }

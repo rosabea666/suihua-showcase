@@ -1,7 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
-  <rect width="640" height="400" fill="#F2EFE9"/>
-  <path d="M0 320 L150 200 L290 280 L430 170 L640 300 L640 400 L0 400 Z" fill="#E4DFD6"/>
-  <rect x="48" y="56" width="64" height="4" fill="#C2A05A"/>
-  <text x="48" y="128" font-family="sans-serif" font-size="44" fill="#1F2328">封面占位图</text>
-  <text x="48" y="172" font-family="sans-serif" font-size="22" fill="#5B6169">team-12 · 请替换为队伍照片</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg-team-12" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102038"/>
+      <stop offset="100%" stop-color="#234B7A"/>
+    </linearGradient>
+    <linearGradient id="wave-team-12" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7CF9A" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-team-12)"/>
+  <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+    <line x1="0" y1="90" x2="640" y2="90"/>
+    <line x1="0" y1="180" x2="640" y2="180"/>
+    <line x1="0" y1="270" x2="640" y2="270"/>
+    <line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="320" y1="0" x2="320" y2="360"/>
+    <line x1="480" y1="0" x2="480" y2="360"/>
+  </g>
+  <circle cx="530" cy="86" r="118" fill="#E7CF9A" fill-opacity="0.09"/>
+  <circle cx="530" cy="86" r="78" fill="none" stroke="#E7CF9A" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path d="M0 295 Q160 225 320 268 T640 232 L640 360 L0 360 Z" fill="url(#wave-team-12)"/>
+  <path d="M0 322 Q200 268 400 304 T640 278 L640 360 L0 360 Z" fill="rgba(10,18,30,0.28)"/>
+  <rect x="44" y="48" width="46" height="4" rx="2" fill="#E7CF9A"/>
+  <text x="44" y="84" font-family="serif" font-size="18" fill="#E7CF9A" letter-spacing="3">强国行 · 绥化赋能站 · 基层治理</text>
+  <text x="44" y="156" font-family="serif" font-size="44" font-weight="600" fill="#FFFFFF">便民服务队</text>
+  <text x="44" y="198" font-family="sans-serif" font-size="18" fill="rgba(255,255,255,0.78)">TEAM-12 · 示例封面（替换为团队实拍照片即可）</text>
+  <text x="588" y="324" text-anchor="end" font-family="serif" font-size="78" font-weight="700" fill="rgba(255,255,255,0.12)">12</text>
 </svg>

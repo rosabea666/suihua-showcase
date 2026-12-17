@@ -4,9 +4,12 @@ import { readFile } from 'node:fs/promises'
 import {
   buildSitePositions,
   deriveStats,
+  deriveTeamRoute,
   filterSitesByTask,
+  filterTeamsByKeyword,
   filterTeamsByTask,
   groupBy,
+  indexById,
   teamsPerTask,
 } from '../src/utils/derive.js'
 
@@ -98,4 +101,25 @@ test('同区县多个缺省点位环形排开，与输入顺序无关', () => {
 
   assert.deepEqual(byId(forward), byId(backward))
   assert.equal(new Set(forward.map((site) => `${site.x},${site.y}`)).size, 3)
+})
+
+test('关键词检索匹配队名、区县与到访作用', () => {
+  const visitsByTeam = groupBy(visits, 'teamId')
+  const sitesById = indexById(sites)
+  const hitByName = filterTeamsByKeyword(teams, '助农营销', { visitsByTeam, sitesById })
+  assert.equal(hitByName.length, 1)
+  assert.equal(hitByName[0].id, 'team-02')
+
+  const hitByDistrict = filterTeamsByKeyword(teams, '北林区', { visitsByTeam, sitesById })
+  assert.ok(hitByDistrict.length > 0)
+  assert.equal(filterTeamsByKeyword(teams, '', { visitsByTeam, sitesById }).length, teams.length)
+})
+
+test('队伍轨迹按日期排序并附带投影坐标', () => {
+  const positionedById = indexById(buildSitePositions(sites, map))
+  const route = deriveTeamRoute('team-01', visits, positionedById)
+  assert.ok(route.length >= 2)
+  assert.equal(route[0].step, 1)
+  assert.ok(route[0].date <= route[1].date)
+  assert.ok(Number.isFinite(route[0].site.x) && Number.isFinite(route[0].site.y))
 })

@@ -19,12 +19,13 @@ export function useScrollReveal(selector = '[data-reveal]') {
           observer?.unobserve(entry.target)
         }
       },
-      { rootMargin: '0px 0px -7% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
     )
 
     const viewportLine = window.innerHeight * 0.94
     for (const element of document.querySelectorAll(selector)) {
-      // 首屏附近的内容直接显示，避免刷新后出现迟到的闪烁。
+      const delay = element.getAttribute('data-reveal-delay')
+      if (delay) element.style.setProperty('--reveal-delay', `${delay}ms`)
       if (element.getBoundingClientRect().top < viewportLine) continue
       element.classList.add('reveal-ready')
       observer.observe(element)

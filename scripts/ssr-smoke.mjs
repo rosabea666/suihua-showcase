@@ -43,7 +43,11 @@ try {
     expect(html.includes(`>${district.name}<`), `地图没有渲染出区县名「${district.name}」`)
   }
   expect(html.includes('<svg'), '地图没有渲染出 svg')
-  expect((html.match(/<path /g) ?? []).length === map.districts.length, '地图区县 path 数量不对')
+  expect(
+    (html.match(/<path[^>]*\bpractice-map__district\b/g) ?? []).length === map.districts.length,
+    '地图区县 path 数量不对',
+  )
+  expect(html.includes('平台演进蓝图'), '平台演进蓝图板块没有渲染出来')
 
   // 任务筛选：只剩该任务的队伍
   filters.selectTask(tasks[1].id)

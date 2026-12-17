@@ -91,6 +91,19 @@ const districts = features.map((feature) => {
   const outer = rings.reduce((a, b) => (ringCentroid(b).area > ringCentroid(a).area ? b : a))
   districtRings.set(name, outer)
   const centroid = ringCentroid(outer)
+  // 记录每个区县投影后的像素包围盒，用于地图点击聚焦时的平滑 viewBox 缩放
+  let minX = Infinity
+  let maxX = -Infinity
+  let minY = Infinity
+  let maxY = -Infinity
+  for (const ring of rings) {
+    for (const [x, y] of ring) {
+      if (x < minX) minX = x
+      if (x > maxX) maxX = x
+      if (y < minY) minY = y
+      if (y > maxY) maxY = y
+    }
+  }
   // 行政中心（properties.center）一定落在区内，用作缺省坐标点位的落点；
   // 标签优先用面积质心，质心跑到区外（凹形区县）时退回行政中心。
   const seat = center ? projector.project(center[0], center[1]) : centroid
@@ -104,6 +117,12 @@ const districts = features.map((feature) => {
     labelY: round1(label.y),
     centerX: round1(seat.x),
     centerY: round1(seat.y),
+    bounds: {
+      x: round1(minX),
+      y: round1(minY),
+      width: round1(maxX - minX),
+      height: round1(maxY - minY),
+    },
   }
 })
 
