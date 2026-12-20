@@ -37,12 +37,12 @@ function jumpToDistrict(districtName) {
       <div class="hero__content">
         <div class="hero__pill">
           <span class="hero__pulse" aria-hidden="true"></span>
-          <span>「强国行」专项行动 · {{ meta.siteSubtitle }}</span>
+          <span>{{ meta.heroBadge }}</span>
         </div>
 
         <h1 class="hero__title">
           <span>{{ meta.siteName }}</span>
-          <span class="hero__title-accent">赋能基层实践全景档案</span>
+          <span class="hero__title-accent">{{ meta.heroAccent }}</span>
         </h1>
 
         <p class="hero__lead">{{ meta.heroLead }}</p>
@@ -61,8 +61,8 @@ function jumpToDistrict(districtName) {
           </button>
         </div>
 
-        <div class="hero__quick-tasks" aria-label="快速筛选四大主要任务">
-          <span class="hero__quick-label">四大核心任务：</span>
+        <div class="hero__quick-tasks" aria-label="快速筛选四大衔接机制">
+          <span class="hero__quick-label">四大衔接机制：</span>
           <button
             v-for="task in tasks"
             :key="task.id"
@@ -81,8 +81,8 @@ function jumpToDistrict(districtName) {
         <div class="hero-card">
           <div class="hero-card__head">
             <div>
-              <p class="hero-card__kicker">SUIHUA EMPOWERMENT RADAR</p>
-              <h2 class="hero-card__title">绥化全域实践热力预览</h2>
+              <p class="hero-card__kicker">COUNTY-UNIVERSITY BRIDGE RADAR</p>
+              <h2 class="hero-card__title">绥化“强国行”结对态势预览</h2>
             </div>
             <span class="hero-card__badge">覆盖 {{ coveragePercent }}%</span>
           </div>
@@ -140,12 +140,12 @@ function jumpToDistrict(districtName) {
 
           <div class="hero-card__foot">
             <div class="hero-card__meta">
-              <span>{{ stats.districtCount }} 个县市区全联动</span>
+              <span>{{ stats.districtCount }} 个县市区联动</span>
               <span>·</span>
-              <span>{{ stats.visitCount }} 次实地走访</span>
+              <span>前期调研 {{ meta.surveyAnchor.students }} 学生</span>
             </div>
             <button type="button" class="hero-card__link" @click="scrollTo(SECTION.map)">
-              展开数字沙盘 →
+              展开结对沙盘 →
             </button>
           </div>
         </div>

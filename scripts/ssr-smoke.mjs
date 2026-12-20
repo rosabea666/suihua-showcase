@@ -47,7 +47,10 @@ try {
     (html.match(/<path[^>]*\bpractice-map__district\b/g) ?? []).length === map.districts.length,
     '地图区县 path 数量不对',
   )
-  expect(html.includes('平台演进蓝图'), '平台演进蓝图板块没有渲染出来')
+  expect(html.includes('四维过程性评价看板'), '四维过程性评价看板没有渲染出来')
+  expect(html.includes('社区闲置空地该怎么用'), '示范实践课案例没有渲染出来')
+  expect(html.includes('提出问题') && html.includes('使用证据'), '四维评价标准维度没有渲染出来')
+  expect(html.includes('双主体协同机制与平台演进蓝图'), '协同蓝图板块没有渲染出来')
 
   // 任务筛选：只剩该任务的队伍
   filters.selectTask(tasks[1].id)

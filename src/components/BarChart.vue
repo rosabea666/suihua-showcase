@@ -23,8 +23,8 @@ function toggleTask(taskId) {
     <div class="task-board__main">
       <div class="task-board__head">
         <div>
-          <h3 class="task-board__title">各任务实践队伍分布</h3>
-          <p class="task-board__hint">点击任意任务条，联动筛选下方队伍卡片与实践地图</p>
+          <h3 class="task-board__title">四大衔接机制实践分队分布</h3>
+          <p class="task-board__hint">点击任意机制条，联动筛选下方分队卡片与结对实践沙盘</p>
         </div>
         <button
           v-if="selectedTaskId"
@@ -177,7 +177,7 @@ function toggleTask(taskId) {
 
 .bar-chart__row {
   display: grid;
-  grid-template-columns: minmax(96px, 7.2em) 1fr minmax(72px, 5.2em);
+  grid-template-columns: minmax(156px, 11.8em) 1fr minmax(72px, 5.2em);
   align-items: center;
   gap: var(--space-3);
   width: 100%;
@@ -373,9 +373,14 @@ function toggleTask(taskId) {
 
 @media (max-width: 560px) {
   .bar-chart__row {
-    grid-template-columns: 5.8em 1fr 4.4em;
-    gap: 8px;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
     padding: 8px 6px;
+  }
+
+  .bar-chart__track {
+    grid-column: 1 / -1;
+    order: 3;
   }
 
   .bar-chart__label {

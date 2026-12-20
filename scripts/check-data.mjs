@@ -11,8 +11,8 @@ import { createReport } from './lib/report.mjs'
 // 下面这些枚举要和 README 里的说明保持一致，改这里就等于改规则
 const ID_PATTERN = /^[a-z0-9-]+$/
 const TASK_ACCENTS = ['red', 'gold', 'ink']
-const SITE_TYPES = ['产业园区', '农业生产', '学校', '文化场馆', '社区', '乡村', '企业', '其他']
-const PARTNER_TYPES = ['党政机关', '事业单位', '企业', '学校', '社会组织', '村集体', '其他']
+const SITE_TYPES = ['综合实践区', '试点高中', '讲师团基地', '社区实践点', '产业园区', '农业生产', '学校', '文化场馆', '社区', '乡村', '企业', '其他']
+const PARTNER_TYPES = ['平台枢纽', '教研组织', '高校协同', '社区基层', '党政机关', '事业单位', '企业', '学校', '社会组织', '村集体', '其他']
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
 const report = createReport()
@@ -92,13 +92,14 @@ function checkEnum(file, label, record, field, allowed) {
   }
 }
 
-const [meta, tasks, teams, sites, partners, visits, geo] = await Promise.all([
+const [meta, tasks, teams, sites, partners, visits, evaluation, geo] = await Promise.all([
   loadJson('meta.json'),
   loadJson('tasks.json'),
   loadJson('teams.json'),
   loadJson('sites.json'),
   loadJson('partners.json'),
   loadJson('visits.json'),
+  loadJson('evaluation.json'),
   readJson(GEO_FILE, 'src/data/geo/suihua-231200.json'),
 ])
 
@@ -252,6 +253,33 @@ each('visits.json', visits, (visit, label, index) => {
     visitedPairs.set(pair, index)
   }
 })
+
+// ---------- evaluation.json ----------
+if (!Array.isArray(evaluation?.dimensions) || evaluation.dimensions.length !== 4) {
+  fail('evaluation.json', '', 'dimensions', '必须恰好包含 4 个评价维度（提出问题、运用理论、使用证据、提出建议）')
+} else {
+  each('evaluation.json', evaluation.dimensions, (dim, label) => {
+    requireText('evaluation.json', `dimensions ${label}`, dim, 'name')
+    requireText('evaluation.json', `dimensions ${label}`, dim, 'painPoint')
+    requireText('evaluation.json', `dimensions ${label}`, dim, 'highSchoolGoal')
+    requireText('evaluation.json', `dimensions ${label}`, dim, 'universityGoal')
+  })
+}
+if (!Array.isArray(evaluation?.caseStudy?.stages) || evaluation.caseStudy.stages.length === 0) {
+  fail('evaluation.json', '', 'caseStudy.stages', '必须是非空数组')
+}
+if (!Array.isArray(evaluation?.comparisons) || evaluation.comparisons.length === 0) {
+  fail('evaluation.json', '', 'comparisons', '必须是非空数组')
+} else {
+  each('evaluation.json', evaluation.comparisons, (comp, label) => {
+    for (const key of ['seriesA', 'seriesB']) {
+      const scores = comp?.[key]?.scores
+      if (!Array.isArray(scores) || scores.length !== 4 || scores.some((n) => !Number.isFinite(n) || n < 0 || n > 100)) {
+        fail('evaluation.json', `comparisons ${label}`, `${key}.scores`, '必须是 4 个 0–100 之间的数字')
+      }
+    }
+  })
+}
 
 // ---------- 只提示、不阻断的问题 ----------
 for (const task of tasks) {

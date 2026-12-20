@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
   <defs>
     <linearGradient id="bg-team-08" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#11323B"/>
-      <stop offset="100%" stop-color="#1E6674"/>
+      <stop offset="0%" stop-color="#0E303B"/>
+      <stop offset="100%" stop-color="#1B606E"/>
     </linearGradient>
     <linearGradient id="wave-team-08" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#E2CB96" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="#CFE8EC" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
@@ -18,13 +18,13 @@
     <line x1="320" y1="0" x2="320" y2="360"/>
     <line x1="480" y1="0" x2="480" y2="360"/>
   </g>
-  <circle cx="530" cy="86" r="118" fill="#E2CB96" fill-opacity="0.09"/>
-  <circle cx="530" cy="86" r="78" fill="none" stroke="#E2CB96" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="530" cy="86" r="118" fill="#CFE8EC" fill-opacity="0.09"/>
+  <circle cx="530" cy="86" r="78" fill="none" stroke="#CFE8EC" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 6"/>
   <path d="M0 295 Q160 225 320 268 T640 232 L640 360 L0 360 Z" fill="url(#wave-team-08)"/>
   <path d="M0 322 Q200 268 400 304 T640 278 L640 360 L0 360 Z" fill="rgba(10,18,30,0.28)"/>
-  <rect x="44" y="48" width="46" height="4" rx="2" fill="#E2CB96"/>
-  <text x="44" y="84" font-family="serif" font-size="18" fill="#E2CB96" letter-spacing="3">强国行 · 绥化赋能站 · 文化传承</text>
-  <text x="44" y="156" font-family="serif" font-size="44" font-weight="600" fill="#FFFFFF">数字归档队</text>
-  <text x="44" y="198" font-family="sans-serif" font-size="18" fill="rgba(255,255,255,0.78)">TEAM-08 · 示例封面（替换为团队实拍照片即可）</text>
+  <rect x="44" y="48" width="46" height="4" rx="2" fill="#CFE8EC"/>
+  <text x="44" y="84" font-family="serif" font-size="18" fill="#CFE8EC" letter-spacing="2">思政“长课间” · 高大协同联合教研</text>
+  <text x="44" y="156" font-family="serif" font-size="38" font-weight="600" fill="#FFFFFF">肇东讲师团经验梳理组</text>
+  <text x="44" y="198" font-family="sans-serif" font-size="17" fill="rgba(255,255,255,0.8)">马克思主义学院 · 原型封面（可替换为实拍照片）</text>
   <text x="588" y="324" text-anchor="end" font-family="serif" font-size="78" font-weight="700" fill="rgba(255,255,255,0.12)">08</text>
 </svg>

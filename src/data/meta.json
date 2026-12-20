@@ -1,19 +1,27 @@
 {
-  "siteName": "「强国行」绥化赋能站",
-  "siteSubtitle": "校地协同实践成果展示平台",
-  "heroLead": "立足黑龙江绥化全域十县市区，系统呈现各实践队伍围绕“产业振兴、教育帮扶、文化传承、基层治理”四大任务开展的实地调研、点位赋能与校地对接成果。（当前为示例数据，替换 JSON 即可同步全站更新）",
+  "siteName": "思政“长课间”",
+  "siteSubtitle": "县域高中与大学思政教育衔接数字赋能平台",
+  "heroBadge": "东北多地实证调研 · 县域高中—大学思政一体化数字载体",
+  "heroAccent": "谁来敲响高大思政衔接的上课铃",
+  "heroLead": "立足绥化、大庆等东北多地调研（覆盖教师 30 余名、学生 2000 余名），直击县域高中选考与未选考“双断档”及单一成绩评价痛点，依托绥化“强国行”综合实践区与高校“三下乡”助教网络，构建分层实践、四维评价、高大协同教研一体化数字平台。（注：结对点位与实验对比数据当前为紧扣方案书场景的原型示意，替换 JSON 即可一键同步更新）",
   "heroActions": [
-    { "label": "浏览四大任务成果", "target": "tasks", "primary": true },
-    { "label": "进入数字实践地图", "target": "map", "primary": false }
+    { "label": "浏览四大衔接机制", "target": "tasks", "primary": true },
+    { "label": "体验四维评价看板", "target": "evaluation", "primary": false }
   ],
   "nav": [
-    { "label": "成果概览", "target": "overview" },
-    { "label": "四大任务", "target": "tasks" },
-    { "label": "实践地图", "target": "map" },
-    { "label": "平台蓝图", "target": "vision" }
+    { "label": "全景概览", "target": "overview" },
+    { "label": "衔接机制", "target": "tasks" },
+    { "label": "四维评价", "target": "evaluation" },
+    { "label": "结对沙盘", "target": "map" },
+    { "label": "协同蓝图", "target": "vision" }
   ],
-  "footerNote": "「强国行」绥化赋能站专项实践展示平台 · 面向校地协同育人与基层赋能成果归档展示（支持 JSON 零代码维护更新）。",
-  "mapDisclaimer": "底图数据来源：高德开放平台 DataV.GeoAtlas（绥化市行政区划），仅作成果展示示意图，非标准地图，不作为行政界线依据",
+  "surveyAnchor": {
+    "teachers": "30+",
+    "students": "2000+",
+    "regions": "绥化、大庆等东北多地"
+  },
+  "footerNote": "《思政“长课间”，谁来敲响上课铃——基于东北多地调研的县域高中与大学思政教育衔接研究》数字赋能平台原型（支持 JSON 零代码维护更新）。",
+  "mapDisclaimer": "底图数据来源：高德开放平台 DataV.GeoAtlas（绥化市行政区划），仅作县域高中与大学思政衔接结对实践展示示意图，非标准地图，不作为行政界线依据",
   "icp": "",
   "icpUrl": "https://beian.miit.gov.cn/"
 }

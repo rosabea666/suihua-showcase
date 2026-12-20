@@ -7,6 +7,7 @@
 export const SECTION = {
   overview: 'overview',
   tasks: 'tasks',
+  evaluation: 'evaluation',
   map: 'map',
   vision: 'vision',
 }

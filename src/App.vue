@@ -8,6 +8,7 @@ import SectionTitle from './components/SectionTitle.vue'
 import TeamFilterBar from './components/TeamFilterBar.vue'
 import TaskSection from './components/TaskSection.vue'
 import TeamCard from './components/TeamCard.vue'
+import EvaluationHub from './components/EvaluationHub.vue'
 import PracticeMap from './components/PracticeMap.vue'
 import SitePanel from './components/SitePanel.vue'
 import VisionSection from './components/VisionSection.vue'
@@ -43,9 +44,9 @@ const teamsByTask = computed(() => groupBy(visibleTeams.value, 'taskId'))
         <SectionTitle
           data-reveal
           index="01"
-          kicker="FOUR CORE MISSIONS"
-          title="四个主要任务与队伍成果"
-          description="围绕产业振兴、教育帮扶、文化传承、基层治理四大方向，集中展示各实践队伍的调研产出、服务实效与点位足迹。"
+          kicker="FOUR BRIDGE MECHANISMS"
+          title="四大衔接机制与协同实践分队"
+          description="直击县域高中选考与未选考“双断档”与师资衔接痛点，从选考深化、全员浸润、高大联合教研、大学生助教接力四个维度系统呈现调研与试点成果。"
         />
         <BarChart data-reveal :items="chartItems" />
         <TeamFilterBar data-reveal />
@@ -87,14 +88,18 @@ const teamsByTask = computed(() => groupBy(visibleTeams.value, 'taskId'))
       </div>
     </section>
 
-    <section :id="SECTION.map" class="section section--alt">
+    <section :id="SECTION.evaluation" class="section section--alt">
+      <EvaluationHub />
+    </section>
+
+    <section :id="SECTION.map" class="section">
       <div class="container">
         <SectionTitle
           data-reveal
-          index="02"
-          kicker="SUIHUA DIGITAL PRACTICE MAP"
-          title="绥化全域实践数字沙盘"
-          description="支持全域赋能飞线、区县平滑聚焦与单队实践足迹回放；点击区县或点位即可查看对接单位、到访队伍与赋能作用。"
+          index="03"
+          kicker="SUIHUA COUNTY-UNIVERSITY PRACTICE MAP"
+          title="绥化“强国行”结对实践数字沙盘"
+          description="立足绥化全域十县市区并衔接大庆等东北相近县中对照样本，支持全域结对飞线、区县平滑聚焦与单队足迹回放；点击点位即可查看试点校、对接单位与赋能作用。"
         />
         <div class="map-layout" data-reveal>
           <PracticeMap />
@@ -103,7 +108,7 @@ const teamsByTask = computed(() => groupBy(visibleTeams.value, 'taskId'))
       </div>
     </section>
 
-    <section :id="SECTION.vision" class="section">
+    <section :id="SECTION.vision" class="section section--alt">
       <VisionSection />
     </section>
   </main>

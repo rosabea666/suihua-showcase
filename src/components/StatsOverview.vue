@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useSiteData } from '../composables/useSiteData.js'
 
-const { stats, map } = useSiteData()
+const { stats, map, meta } = useSiteData()
 
 const coveragePct = map.districts.length
   ? Math.round((stats.districtCount / map.districts.length) * 100)
@@ -10,22 +10,22 @@ const coveragePct = map.districts.length
 
 // 数字全部由 JSON 派生，不手写
 const items = [
-  { key: 'teams', label: '实践队伍', value: stats.teamCount, unit: '支', note: '四大任务协同推进' },
+  { key: 'teams', label: '衔接实践分队', value: stats.teamCount, unit: '支', note: '四大衔接机制协同' },
   {
     key: 'districts',
-    label: '覆盖县市区',
+    label: '联动县市区',
     value: stats.districtCount,
     unit: '个',
     note: `绥化全域 ${coveragePct}% 覆盖`,
   },
-  { key: 'sites', label: '实践点位', value: stats.siteCount, unit: '个', note: '基层一线精准落位' },
-  { key: 'partners', label: '对接单位', value: stats.partnerCount, unit: '家', note: '政校企社多元共建' },
+  { key: 'sites', label: '试点校与实践点', value: stats.siteCount, unit: '个', note: '县中—社区实景落位' },
+  { key: 'partners', label: '校地协同单位', value: stats.partnerCount, unit: '家', note: '含强国行实践区与讲师团' },
   {
     key: 'members',
-    label: '参与青年队员',
+    label: '参与师生与助教',
     value: stats.memberTotal,
     unit: '人',
-    note: `累计走访 ${stats.visitCount} 场次`,
+    note: `前期调研 ${meta.surveyAnchor.teachers} 教师 · ${meta.surveyAnchor.students} 学生`,
   },
 ]
 

@@ -6,6 +6,7 @@ import teams from '../data/teams.json'
 import sites from '../data/sites.json'
 import partners from '../data/partners.json'
 import visits from '../data/visits.json'
+import evaluation from '../data/evaluation.json'
 import map from '../data/map.generated.json'
 import {
   buildSitePositions,
@@ -46,6 +47,7 @@ const data = {
   sites,
   partners,
   visits,
+  evaluation,
   stats: deriveStats({ teams, sites, partners, visits }),
   chartItems: teamsPerTask(sortedTasks, teams),
   teamsById,

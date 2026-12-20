@@ -66,7 +66,7 @@ const { activeId, scrollProgress, isScrolled, scrollTo } = useSectionScroll()
               stroke-width="1.5"
             />
           </svg>
-          <span>实践地图</span>
+          <span>结对沙盘</span>
         </button>
       </div>
     </div>
@@ -199,7 +199,7 @@ const { activeId, scrollProgress, isScrolled, scrollTo } = useSectionScroll()
     background-color var(--dur-micro) var(--ease);
 }
 
-.site-header__link:hover {
+.site-header__link:hover:not(.is-active) {
   color: var(--color-crimson);
   background: rgba(158, 27, 36, 0.06);
 }
@@ -265,7 +265,7 @@ const { activeId, scrollProgress, isScrolled, scrollTo } = useSectionScroll()
     left: 0;
     z-index: 35;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--line);

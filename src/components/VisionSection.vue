@@ -2,57 +2,57 @@
 import { ref } from 'vue'
 import SectionTitle from './SectionTitle.vue'
 
-const activePillar = ref('bounty')
+const activePillar = ref('teacher')
 const previewDemandId = ref('demand-01')
 
 const pillars = [
   {
-    id: 'bounty',
-    tag: '核心机制',
-    title: '校地需求「揭榜挂帅」',
-    desc: '地方政府、合作社、中小学在线发布真实痛点需求榜单；高校实践团队按专业特长在线揭榜认领、签署任务书并沉淀实效。',
+    id: 'teacher',
+    tag: '教师端协同',
+    title: '“双带头人”领衔高大联合教研',
+    desc: '依托绥化“强国行”综合实践区挂职德育与科技副校长及肇东思政讲师团，组织高校教师与县中教师共同备课、共研课题，并依据大学新生作业暴露的短板反向设计高中实践教案。',
   },
   {
-    id: 'hub',
-    tag: '资源沉淀',
-    title: '实践点位云端建档',
-    desc: '打通绥化十县市区实践基地台账，在线维护点位接待能力、联系人、历年到访团队与持续赋能记录，避免“一阵风”式调研。',
+    id: 'student',
+    tag: '学生端赋能',
+    title: '分层任务供给与四维成长档案',
+    desc: '针对选考与未选考学生分类推送实践任务包，全过程记录走访证据、报告修改轨迹与“提出问题—运用理论—使用证据—提出建议”四维能力跃迁，破除县中唯高考成绩单一评价。',
   },
   {
-    id: 'loop',
-    tag: '育人闭环',
-    title: '全周期成果数据反哺',
-    desc: '贯通“领任务 → 实地打卡 → 问卷数据回流 → 资政报告归档”全链路，形成可量化、可追溯的思政实践育人数字资产。',
+    id: 'assistant',
+    tag: '助教端接力',
+    title: '“三下乡”大学生社团助教陪跑',
+    desc: '依托高校团委暑期与寒假社会实践，大学生担任县中社团助教：假期线下带队开展居民访谈，开学后线上接力核查证据与批改建议书，形成大学—县中长效不断档育人闭环。',
   },
 ]
 
 const sampleDemands = [
   {
     id: 'demand-01',
-    district: '海伦市 · 产业振兴',
-    title: '寒地大豆精深加工品牌包装与电商短视频赋能',
-    unit: '地方农业合作社与加工企业',
-    tags: ['产业振兴', '品牌营销', '跨学科组队'],
-    status: '规划示例榜单',
-    steps: ['需求方提报痛点与基础', '团队提交方案在线揭榜', '赴绥化点位实地交付'],
+    district: '肇东市 · 高大联合教研',
+    title: '《协商民主与基层微治理》跨学段同课异构与四维评价表共建',
+    unit: '高校马克思主义学院 × 肇东思政讲师团',
+    tags: ['联合备课', '课题共研', '评价标准对接'],
+    status: '试点协同工单',
+    steps: ['回访大一新生作业暴露短板', '双学段教师线上联合打磨教案', '嵌入县中课堂并沉淀评价标准'],
   },
   {
     id: 'demand-02',
-    district: '兰西县 · 教育帮扶',
-    title: '乡村中小学“大思政 + 科学实验”双师暑期课堂',
-    unit: '县域教育主管部门与乡镇学校',
-    tags: ['教育帮扶', '思政宣讲', '科普课程'],
-    status: '规划示例榜单',
-    steps: ['学校提报学段与课程需求清单', '实践队伍匹配教案与教具资源', '结对授课并归档学情反馈台账'],
+    district: '北林区 · 学生分层实践',
+    title: '《社区闲置空地该怎么用》选考与未选考混编调研及建议书撰写',
+    unit: '绥化“强国行”综合实践区 × 县域试点高中',
+    tags: ['选考深化', '未选考全覆盖', '社区实景课堂'],
+    status: '示范任务包',
+    steps: ['混编走访社区梳理停车与健身分歧', '未选考补基层民主 · 选考析协商民主', '大学生助教核查证据并提交社区反馈'],
   },
   {
     id: 'demand-03',
-    district: '望奎县 · 基层治理',
-    title: '基层便民服务站数字适老化指导与治理效能调研',
-    unit: '乡镇人民政府与社区网格',
-    tags: ['基层治理', '问卷调研', '资政建议'],
-    status: '规划示例榜单',
-    steps: ['明确社区走访点位与样本覆盖', '开展入户问卷与深度访谈调研', '形成基层治理对策报告反哺地方'],
+    district: '望奎县 · 助教线上接力',
+    title: '县中理科班“长课间”微调研开学线上批改与大一实践回访追踪',
+    unit: '高校“三下乡”社团助教团 × 县中实践社团',
+    tags: ['社团助教', '证据核查', '升学回访'],
+    status: '长效跟进机制',
+    steps: ['假期线下带队完成一手访谈采集', '开学后线上两轮批改建议书证据链', '跟踪升入大学后首次思政实践适应度'],
   },
 ]
 </script>
@@ -61,15 +61,15 @@ const sampleDemands = [
   <div class="vision container">
     <SectionTitle
       data-reveal
-      index="03"
-      kicker="PLATFORM ROADMAP · 2.0"
-      title="平台演进蓝图 · 对标「理响云」"
-      description="当前阶段以零依赖、易维护的成果展示站快速落地；远期规划向校地协同服务平台演进，打通点位对接、揭榜挂帅与任务认领全链路。"
+      index="04"
+      kicker="DUAL-ACTOR DIGITAL COLLABORATION · 2.0"
+      title="双主体协同机制与平台演进蓝图"
+      description="面向“教师 + 学生 + 大学生助教”构建高大思政衔接数字协同闭环：当前以零依赖、易维护的静态原型支撑调研验证与教学示范，远期可平滑对接高校教研平台实现常态化揭榜结对。"
     />
 
     <div class="vision__grid" data-reveal>
-      <!-- 左侧：三阶段能力柱 -->
-      <div class="vision__pillars" role="tablist" aria-label="平台远期核心能力">
+      <!-- 左侧：三类主体协同能力柱 -->
+      <div class="vision__pillars" role="tablist" aria-label="双主体协同核心能力">
         <button
           v-for="(pillar, idx) in pillars"
           :key="pillar.id"
@@ -89,14 +89,14 @@ const sampleDemands = [
         </button>
       </div>
 
-      <!-- 右侧：交互式“揭榜挂帅”演示沙盒 -->
+      <!-- 右侧：交互式协同工单与任务认领原型 -->
       <div class="vision__preview">
         <div class="vision__preview-head">
           <div>
-            <p class="vision__preview-kicker">INTERACTIVE PREVIEW</p>
-            <h3 class="vision__preview-title">「揭榜挂帅」需求任务大厅 · 界面原型预览</h3>
+            <p class="vision__preview-kicker">INTERACTIVE WORKFLOW PROTOTYPE</p>
+            <h3 class="vision__preview-title">「高大思政衔接」教研与实践协同大厅 · 界面原型</h3>
           </div>
-          <span class="vision__badge">远期规划演示</span>
+          <span class="vision__badge">协同闭环演示</span>
         </div>
 
         <ul class="demand-list">
@@ -116,14 +116,14 @@ const sampleDemands = [
                 <span class="demand-card__status">{{ item.status }}</span>
               </div>
               <h4 class="demand-card__title">{{ item.title }}</h4>
-              <p class="demand-card__unit">发布方：{{ item.unit }}</p>
+              <p class="demand-card__unit">协同主体：{{ item.unit }}</p>
               <div class="demand-card__tags">
                 <span v-for="t in item.tags" :key="t">{{ t }}</span>
               </div>
             </button>
 
             <div v-if="previewDemandId === item.id" class="demand-card__flow">
-              <p class="demand-card__flow-title">平台化揭榜流程示意：</p>
+              <p class="demand-card__flow-title">高大衔接三步运行闭环：</p>
               <ol>
                 <li v-for="(s, idx) in item.steps" :key="s">
                   <span>{{ idx + 1 }}</span>

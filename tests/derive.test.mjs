@@ -106,7 +106,7 @@ test('同区县多个缺省点位环形排开，与输入顺序无关', () => {
 test('关键词检索匹配队名、区县与到访作用', () => {
   const visitsByTeam = groupBy(visits, 'teamId')
   const sitesById = indexById(sites)
-  const hitByName = filterTeamsByKeyword(teams, '助农营销', { visitsByTeam, sitesById })
+  const hitByName = filterTeamsByKeyword(teams, '选考理论落地', { visitsByTeam, sitesById })
   assert.equal(hitByName.length, 1)
   assert.equal(hitByName[0].id, 'team-02')
 

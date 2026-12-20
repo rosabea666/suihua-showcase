@@ -24,7 +24,7 @@ const {
           :class="{ 'is-active': selectedTaskId === '' }"
           @click="selectTask('')"
         >
-          <span>全部任务</span>
+          <span>全部机制</span>
           <span class="chip__count">{{ teams.length }}</span>
         </button>
         <button
@@ -89,7 +89,7 @@ const {
 
     <div class="filter-bar__meta">
       <p class="filter-bar__summary">
-        当前共展示 <strong>{{ visibleTeams.length }}</strong> 支实践队伍，下方实践地图已同步筛选
+        当前共展示 <strong>{{ visibleTeams.length }}</strong> 支实践分队，下方结对沙盘已同步筛选
       </p>
       <button
         v-if="selectedTaskId || searchQuery"

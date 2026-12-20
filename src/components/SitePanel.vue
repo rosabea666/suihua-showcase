@@ -133,8 +133,8 @@ const panelKey = computed(() => {
         <template v-else-if="!selectedDistrict">
           <div class="site-panel__head">
             <div>
-              <p class="site-panel__kicker">DISTRICT DIRECTORY</p>
-              <h3 class="site-panel__title">绥化十县市区实践分布</h3>
+              <p class="site-panel__kicker">COUNTY-UNIVERSITY DIRECTORY</p>
+              <h3 class="site-panel__title">绥化十县市区结对点位分布</h3>
             </div>
           </div>
           <p class="site-panel__hint">点击地图区域或下方县市区条目，即可平滑聚焦查看点位与对接单位。</p>
@@ -168,7 +168,7 @@ const panelKey = computed(() => {
               <p class="site-panel__kicker">COUNTY FOCUS</p>
               <h3 class="site-panel__title">{{ selectedDistrict }}</h3>
             </div>
-            <button type="button" class="btn btn--ghost btn--small" @click="selectDistrict('')">
+            <button type="button" class="btn btn--ghost btn--small" @click="setMapMode('overview')">
               返回全景
             </button>
           </div>

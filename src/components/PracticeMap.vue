@@ -1088,12 +1088,19 @@ const routeOptions = computed(() => (visibleTeams.value.length ? visibleTeams.va
 /* 底部快捷区县条 */
 .sandtable__quickbar {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
   padding: 10px 14px;
   border-top: 1px solid var(--line);
   background: var(--bg-surface-muted);
-  scrollbar-width: none;
+}
+
+@media (max-width: 640px) {
+  .sandtable__quickbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
 
 .sandtable__quickbar::-webkit-scrollbar {
@@ -1118,7 +1125,7 @@ const routeOptions = computed(() => (visibleTeams.value.length ? visibleTeams.va
     color var(--dur-micro) var(--ease);
 }
 
-.sandtable__qchip:hover:not(:disabled) {
+.sandtable__qchip:hover:not(:disabled):not(.is-active) {
   border-color: var(--color-crimson);
   color: var(--color-crimson);
 }
